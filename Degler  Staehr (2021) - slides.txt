@@ -1,0 +1,200 @@
+
+
+
+International Economics ( MEC5040
+
+
+
+
+Price and Income Convergence and the Dynamic Penn Effect
+
+in Central and Eastern Europe
+
+(
+
+Moritz Degler
+
+Karsten Staehr
+
+
+
+Economic Change and Restructuring, 2021, vol. 54, no. 3, pp. 621-635
+
+
+Menu
+ 1. Introduction
+ 2. Data and time series properties
+ 3. Pooled Mean Group estimation
+ 4. Estimation results
+ 5. Additional variables
+ 6. Discussion
+
+1. Introduction
+
+Stylised facts
+ . Income levels and same-currency price levels tend to be correlated across countries ( (static) Penn effect
+ . Income and same-currency prices tend to move together over time (for individual countries) ( dynamic Penn effect
+
+NB: If dynamic Penn effect ( income growth ( price level growth (in same currency) ( real appreciation
+ . Nominal exchange rate appreciation or
+ . High domestic inflation
+
+Why important?
+   a) People may not like inflation
+   b) Possibly distort information contents of prices (domestically, across countries)
+   c) Possibly affect external competitiveness in some sectors
+   d) Maastricht criteria ( keep nominal exchange rate and inflation rate stable ( six of 11 EU countries from CEE still to enter euro area
+
+This paper
+ . Is there a dynamic Penn effect in the 11 EU countries from CEE?
+      < Does income growth ("income convergence") and real exchange rate appreciation ("price level convergence") go hand-in-hand over time?
+ . If yes:
+      < What is the long-term relation between two variables?
+      < What is the adjustment speed?
+      < Does the adjustment speed vary across different CEE countries?
+
+Conceptualities
+
+Dynamic Penn effect ( relative PPP
+
+Explain ( why do income and same-currency price variables move together?
+ . Non-traded goods, transportation costs, information problems)
+ . "Wanted" ( theories linking rapid per capita income growth and real appreciation
+
+ . No theories directly linking (trend) economic growth and real exchange rate (
+ . Theories indirectly linking (trend) economic growth and real exchange rate (
+      (
+For detailed discussion of theories ( Staehr (2009)
+ . Balassa-Samuelson (TFP growth ( different sectoral productivity growth, different sectoral labour intensities)
+ . Endogenous productivity ( Bhagwati (capital deepening)
+ . "Pricing to market"
+ . Quality upgrading ( inflation measurement issue
+ . Taxes ^, cf. Wagner's law
+ . Price liberalisation, structural reforms
+Recent empirical studies ( recent when paper written
+
+CEE economies ( relatively little in recent years
+ . Dobrinsky (2003), De Broeck & Slok (2006) (includes CEE), Cuestas (2009), Staehr (2010), Frensch & Schmillen (2013)
+
+
+But ( quite a bit in international context (
+
+Hassan, Fadi (2016): "The price of development: the Penn-Balassa-Samuelson effect revisited", Journal of International Economics, vol. 102(C), pp. 291-309.
+
+Bordo, Michael D., Ehsan U. Choudhri, Giorgio Fazio & Ronald MacDonald (2017): "The real exchange rate in the long run: Balassa-Samuelson effects reconsidered", Journal of International Money and Finance, vol. 75, no. C, pp. 69-92.
+
+Berka, Martin, Michael B. Devereux & Charles Engel (2018): "Real exchange rates and sectoral productivity in the Eurozone", American Economic Review, vol. 108, no. 6l, pp. 1543-1581.
+2. Data and time series properties
+
+Compare ( relative common-currency price level and relative income
+ . Reference / comparison "country" = EU15
+
+National accounts data from Eurostat ( comparable (
+ . Sample 1995-2017
+
+Y = per capita GDP, purchasing power adjusted (EU15 = 100)
+PY = GDP price index (common currency, EU15 = 100)
+
+
+LY = log "income"
+LPY = log "price"
+
+All results essentially similar if household consumption price index (common currency, relative to EU15) is used
+
+?LY = annual change in per capita GDP (relative to EU15)
+?LPY = annual change in GDP price (relative to EU15)
+    . Real appreciation if ?LPY >0
+[pic]
+
+
+
+
+[pic]
+
+
+Additional variables ( "for fun"
+
+FIXED = Exchange rate dummy; 1 if fixed exchange rate regime, otherwise 0
+
+OPENNESS = (Export + Import) in % of GDP
+
+GOVSIZE = General government spending in % of GDP
+
+NB: "For fun" ( variables ( found to affect price level in some empirical studies
+3. Pooled Mean Group estimation
+
+Idea
+ . Common long-term relation between LPY and LY (dynamic Penn effect)...
+ . ... but perhaps different adjustment speed getting there
+
+Pooled Mean Group (PMG) estimation ( Pesaran et al. (1999)
+ . Estimate common long-term relation (except country-specific fixed effects)
+ . Estimate individual short-term adjustment relations
+      . Unbiased estimation of long-term relation
+      . Rather efficient
+
+[pic]
+
+
+i = country
+t = time period
+
+Estimate with Maximum Likelihood
+
+ARDL-type model
+ . Normally not really any need to examine time series properties of variables
+ . But here LPY and LY have unit roots; ?LPY and ?LY are stationary
+
+
+NB1: Very few years to estimate country-specific coefficients... (
+NB2: Many individual country-specific coefficients ( show averages ( Av[x]
+4. Estimation results
+
+[pic]
+[pic]
+[pic]
+
+
+
+
+
+
+
+Results
+ . Long-term ( price and income levels positively correlated
+ . Short-term
+    < On average ( pronounced but not very rapid price adjustment ~ gaps are halved in two years
+    < Substantial heterogeneity in short-term adjustment
+
+
+NB: Robustness analysis using DOLS (footnote 5)!
+5. Additional variables
+
+Include additional variables in pooled level specification
+
+[pic]
+
+Inclusion of additional variables changes little (
+6. Conclusion
+
+Main findings
+ . Price and income strongly correlated over time ( dynamic Penn effect (
+    < Higher trend output growth ~ higher trend price growth
+    < (Income convergence ~ price convergence)
+    < Elasticity ? 0.5 +/- quite a bit
+ . On average, rather slow price adjustment (to e.g. income change)
+    < Substantial cross-country variation ( any pattern?
+
+Policy implications: Growth spurt ( 0.5 in longer term, but adjustment may be quite slow (
+
+ECB Convergence Report (2010, p. 42):
+
+      Looking further ahead, maintaining low inflation rates in Estonia will be very challenging [...].
+
+      The catching-up process is likely to have a bearing on inflation over the coming years, given that GDP per capita and price levels are still lower in Estonia than in the euro area.
+
+      However, it is difficult to assess the exact size of the inflation effect resulting from this catching-up process.
+-----------------------
+(
+
+

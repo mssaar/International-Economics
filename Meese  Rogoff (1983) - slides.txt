@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+Empirical Exchange Rate Models of the Seventies
+
+Richard Meese & Kenneth Rogoff (1983)
+
+Journal of International Economics, vol. 14, nos. 1-2, pp. 3-24.
+
+
+
+
+
+
+1. Introduction
+
+Main issue ( how well do various exchange rate models fit out-of-sample, i.e. how good are various models for making predictions / forecasts of future exchange rate developments?
+
+Background
+ . Until 1971/1973 ( Bretton-Woods system ( fixed exchange rates between most Western economies (and beyond)
+ . After break-up ( floating exchange rate between main currencies
+ . Federal reserve
+    < What drives changes in exchange rates?
+    < Why so fluctuating?
+
+Investigation not so easy ( in part because floating exchange rates are determined simultaneously with many other macroeconomic variables
+
+Idea
+ . Predict exchange rates using empirical models reflecting various theories
+ . Let predictions based on various theories compete with "ignorance" ( random walk
+( Aside:
+
+MEC5040 ( 2-3 economic theories of exchange rate determination
+ . Expected exchange rate = forward rate
+ . UIP
+
+Actually many models / theories
+End of aside (
+
+
+
+Meese-Rogoff ( give the economic theories / models the best possible chance to produce good forecasts ( use actual / realised / ex-post data (which often would not have been available for actual real time / ex-ante forecasts)
+
+Depressing result ( best out-of-sample forecast = the random walk, i.e. the future exchange rate is what it is today (plus a random term)!
+ . Karsten ( not so depressing as it might sound (
+
+
+
+
+
+2. A description of the models
+
+2.2 Univariate and multivariate time series models
+
+Univariate autoregression
+
+[pic], where [pic] = spot rate
+
+Estimate autoregressive parameter [pic]
+
+
+Vector AutoRegression
+
+System of equations
+
+[pic]
+
+ . [pic] = vector of explanatory variables (except [pic])
+ . ai1, ai2, ..., ain = coefficients to be estimated
+ . [pic] = matrix of coefficients to be estimated
+2.1 Structural models
+
+Various models depending on assumptions regarding parameters a1-a6!
+
+[pic]
+
+m 	= log money supply
+y 	= log income
+rs 	= short-term interest rate
+[pic] 	= expected inflation
+[pic] = cumulated trade balance
+
+No star ( USA, * ( foreign
+
+NB: Differences between US and foreign values!
+
+
+[pic]
+
+Three structural models ( differentiated by their constraints
+ . Frenkel-Bilson: 		a1 = 1, a4 = a5 = a6 = 0
+ . Dornbusch-Frankel:	a1 = 1, a5 = a6 = 0
+ . Hooper-Morton: 		a1 = 1
+
+
+NB: In addition to models above ( the exchange rate this month, the forward exchange rate
+2.3 Selecting data
+
+Monthly data
+
+Discussion of seasonal adjustment
+
+Averages or end-of-period observations?
+
+Many different "versions" of several of the variables (e.g. money stock)
+
+
+3. The methodology for comparing models out-of-sample
+
+Estimate various models presented in Subsections 2.1 and 2.2
+ . Monthly data March 1973 - June 1981
+    < US peg of $ to gold formally ended in 1973
+
+"Rolling estimations"
+ . March 1973 - November 1976 (short!) ( forecasts at various horizons (using actual data up to and including Nov. 1976)
+ . March 1973 - December 1976 ( forecasts at various horizons
+ . March 1973 - January 1977 ( forecasts at various horizons
+ . March 1973 - ...
+
+
+Out-of-sample comparisons ( mean error (ME), mean absolute error (MAE) and root mean square error (RMSE)
+
+[pic]
+
+[pic] = Forecast for period [pic]
+[pic] = Actual for period [pic]
+
+where
+ . k = forecast horizon / forecast step ("ahead"), k = 1, 3, 6, 12 months
+ . s = counter for the number of months step ("ahead") (here s is not spot rate!)
+ . Nk = total number of periods in the projection period for which the actual exchange rate is known
+4. The results
+[pic]
+
+Table 1 ( for full Nov. 1976 - June 1981 forecasting period
+ . Karsten ( would have been interesting with longer estimation period...
+[pic]
+
+Mean forecast errors typically relatively small and +/- ( models typically do not consistently over-predict or under-predict
+5. Possible reasons
+
+Serious discussions of possible specification and estimation problems
+	(
+Results little changed when price levels are used instead of money variables (cf. PPP)
+6. Conclusions
+
+"
+[pic]
+                                                                                                           "
+
+Karsten
+      (
+Is the result surprising?
+	(
+If it was easy / possible to forecast spot rate 1, 3, 6, 12 months ahead ( easy to earn money by taking positions ( exchange rates would change already now ( random walk again best hypothesis
+
+NB: 1983 was a long time ago, but the main result has not really been disproved meanwhile!

@@ -198,7 +198,7 @@
       <div>
         <span class="badge">📚 RAHVUSVAHELINE MAJANDUSTEADUS</span>
         <h1>Vaheeksami Interaktiivne Spikker & Õppekeskkond</h1>
-        <p class="subtitle">Lihtsad selgitused, põhivalemid, 3 empiirilist artiklit, harjutusülesanded, mälukaardid ja test.</p>
+        <p class="subtitle">Lihtsad selgitused, põhivalemid, 7 empiirilist artiklit, harjutusülesanded, mälukaardid ja test.</p>
       </div>
       <div class="btn-group">
         <button id="mode-read" class="active" onclick="setMode('read')">📖 Konspekt</button>
@@ -212,7 +212,7 @@
     <!-- READ VIEW -->
     <div id="view-read">
       <div class="toolbar">
-        <input type="text" id="search" class="search-box" oninput="doSearch()" placeholder="🔍 Kiire otsing (nt Euler, Metzler, Balassa, CIP, UIP, Bussière, Demyanyk, Gräbner, Nickell, MRT...)">
+        <input type="text" id="search" class="search-box" oninput="doSearch()" placeholder="🔍 Kiire otsing (nt Euler, Metzler, Balassa, CIP, UIP, Bussière, Demyanyk, Gräbner, Begg, Penn, VIX, random walk, MRT...)">
         <div class="tabs">
           <button class="tab-btn active" data-cat="all" onclick="filterCat('all')">Kõik teemad</button>
           <button class="tab-btn" data-cat="cheat" onclick="filterCat('cheat')">⚡ 2-min Spikker</button>
@@ -221,7 +221,7 @@
           <button class="tab-btn" data-cat="or4" onclick="filterCat('or4')">3. O&R Ptk 4 (Balassa-Samuelson)</button>
           <button class="tab-btn" data-cat="or5" onclick="filterCat('or5')">4. O&R Ptk 5 (Riskijagamine)</button>
           <button class="tab-btn" data-cat="levi" onclick="filterCat('levi')">5. Levi Ptk 7 & 8 (PPP & CIP/UIP)</button>
-          <button class="tab-btn" data-cat="emp" onclick="filterCat('emp')">6. Empiirilised artiklid (3 tk)</button>
+          <button class="tab-btn" data-cat="emp" onclick="filterCat('emp')">6. Empiirilised artiklid (7 tk)</button>
           <button class="tab-btn" data-cat="ex" onclick="filterCat('ex')">7. Ülesannete spikker (1–6)</button>
         </div>
       </div>
@@ -505,7 +505,7 @@
       <!-- 7. EMPIRICAL PAPERS -->
       <div class="section-card topic-block" data-cat="emp">
         <div class="section-header">
-          <div class="section-title">📊 7. Kolm empiirilist teadusartiklit (Uurimisküsimus, Meetod, Tulemused)</div>
+          <div class="section-title">📊 7. Seitse empiirilist teadusartiklit (Uurimisküsimus, Meetod, Tulemused)</div>
           <span class="badge">Empiirika</span>
         </div>
         <div class="grid-3">
@@ -538,6 +538,60 @@
               <li>• <strong>PÕHILEID:</strong> <strong>Euro tulek EI suurendanud riskijagamist!</strong> Põhjused on ebaselged.</li>
             </ul>
           </div>
+          <div class="box">
+            <h3>4. Begg (1998)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Pegging Out: Lessons from the Czech Exchange Rate Crisis</em></p>
+            <ul>
+              <li>• <strong>Küsimus:</strong> Miks loobus Tšehhi mais 1997 spekulatiivse rünnaku järel fikseeritud kursist — halvad fundamentaalid või isetäituvad ootused?</li>
+              <li>• <strong>Meetod:</strong> Juhtumiuuring: makronäitajad 1991–1997 (<code>REER</code>, <code>CA</code>, reservid, intressid) vs valuutakriiside teooriad (1. põlvkond Krugman, 2. põlvkond Obstfeld, nakkus).</li>
+              <li>• <strong>Nõrkused:</strong> palgad kasvasid kiiremini kui tootlikkus (<code>REER ↑</code>), <code>CA</code> 1996 ≈ −8% SKP-st, reservid kahanesid, eelarvet ei karmistatud.</li>
+              <li>• <strong>Tulemus:</strong> Pärast kriisi taastus kõik kiiresti → Begg kaldub <strong>isetäituva (2. põlvkonna) kriisi</strong> poole.</li>
+              <li>• <strong>Õppetund:</strong> Fikseeritud kursi korral ei pruugi tasakaalus eelarvest piisata — vaja võib olla <strong>eelarve ülejääki</strong>.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>5. Degler & Staehr (2021)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Price and Income Convergence and the Dynamic Penn Effect in CEE</em></p>
+            <ul>
+              <li>• <strong>Küsimus:</strong> Kas 11 KIE EL-riigis kasvavad sissetulek ja hinnatase (samas valuutas, vs EL15) koos — <strong>dünaamiline Penni efekt</strong>?</li>
+              <li>• <strong>Meetod:</strong> 1995–2018, <strong>Pooled Mean Group (PMG)</strong>: ühine pikaajaline seos, riigiti erinev lühiajaline kohanemine.</li>
+              <li>• <strong>Tulemus 1:</strong> Efekt on olemas; <strong>pikaajaline elastsus ≈ 0,5</strong> (sissetulek +10% → hinnatase ~+5%).</li>
+              <li>• <strong>Tulemus 2:</strong> Kohanemine on <strong>aeglane</strong> (~30% vahest aastas, poolitub ~2 a) ja riigiti väga erinev.</li>
+              <li>• <strong>Miks oluline:</strong> rikastumine → reaalne kallinemine → raskused Maastrichti inflatsioonikriteeriumiga (vt Balassa-Samuelson).</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>6. Filipozzi & Staehr (2013)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>CIP and the Global Financial Crisis in Four CEE Countries</em></p>
+            <ul>
+              <li>• <strong>Küsimus:</strong> Kas <strong>CIP</strong> kehtib Tšehhis, Ungaris, Poolas ja Rumeenias enne ja pärast globaalset finantskriisi?</li>
+              <li>• <strong>Meetod:</strong> Kuuandmed 2004–2011; <code>DEV = forvardpreemia − intressivahe</code>; OLS: <code>DEV</code> ~ globaalne risk (<code>VIX</code>) + kohalik risk (<code>CDS</code>).</li>
+              <li>• <strong>Tulemus 1:</strong> Enne kriisi kehtis CIP CZ, HU, PL-is; <strong>Rumeenias mitte kunagi</strong>. Kriisis ja pärast suured hälbed.</li>
+              <li>• <strong>Tulemus 2:</strong> HU & PL: globaalne risk ↑ → kodumaine riskipreemia ↑ (<em>flight to quality</em>). CZ: preemia ↓ → <strong>"turvasadam"</strong>.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>7. Meese & Rogoff (1983)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Empirical Exchange Rate Models of the Seventies</em></p>
+            <ul>
+              <li>• <strong>Küsimus:</strong> Kas vahetuskursimudelid prognoosivad <strong>valimiväliselt (out-of-sample)</strong> paremini kui juhuslik ekslemine?</li>
+              <li>• <strong>Meetod:</strong> 1973–1981 kuuandmed; Frenkel-Bilson, Dornbusch-Frankel, Hooper-Morton, AR, VAR, forvardkurss vs <strong>random walk</strong>; libisev hindamine, 1–12 kuu prognoosid, <code>ME</code>/<code>MAE</code>/<code>RMSE</code>.</li>
+              <li>• <strong>PÕHILEID:</strong> <strong>Parim prognoos on random walk</strong> (homne kurss = tänane), isegi kui mudelitele antakse tegelikud tuleviku andmed!</li>
+              <li>• <strong>Loogika:</strong> kui kurssi saaks ennustada, kaubeldaks sellega kohe ja kurss muutuks juba täna.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="box" style="margin-top:16px;">
+          <h3>📝 Iga töö kahe lausega (kiireks kordamiseks)</h3>
+          <ol style="padding-left:20px; display:flex; flex-direction:column; gap:8px;">
+            <li><strong>Gräbner et al. (2021):</strong> Majanduslikku avatust saab mõõta väga erinevalt (<em>de jure</em> vs <em>de facto</em>, kaubandus vs finants) ja need mõõdikud annavad riikide kohta sageli erineva pildi. Seetõttu sõltub järeldus „avatus kasvatab majandust“ suuresti valitud mõõdikust ja see seos on habras.</li>
+            <li><strong>Bussière et al. (2006):</strong> Dünaamilise paneeli (GMM) hinnangud 33 OECD ja uue EL-riigi kohta kinnitavad intertemporaalset lähenemist: ajutised tulumuutused kanduvad jooksevkontosse, sest inimesed siluvad tarbimist. Jooksevkonto on lisaks väga püsiv ja riigieelarve ülejääk parandab seda, seega Ricardo ekvivalentsus täielikult ei kehti.</li>
+            <li><strong>Demyanyk et al. (2008):</strong> Teooria järgi peaks finantsintegratsioon laskma riikidel riske jagada, nii et tarbimine ei sõltuks riigi enda SKP šokkidest. Andmed näitavad aga, et riskijagamine EL-is ja euroalal on piiratud ega kasvanud pärast euro tulekut.</li>
+            <li><strong>Begg (1998):</strong> Tšehhi kaitses fikseeritud kurssi 1997. aasta maini, kuigi palgad kasvasid kiiremini kui tootlikkus ja jooksevkonto puudujääk paisus umbes 8%-ni SKP-st. Kuna majandus taastus pärast kursi vabastamist kiiresti, peab Begg kriisi pigem isetäituvaks ja rõhutab, et fikseeritud kurss vajab väga tugevat eelarvepoliitikat.</li>
+            <li><strong>Degler &amp; Staehr (2021):</strong> Kesk- ja Ida-Euroopa riikides tõuseb hinnatase (võrreldes EL15-ga) koos sissetulekuga: 10% suurem suhteline sissetulek tähendab pikas plaanis umbes 5% kõrgemat hinnataset. Hinnad kohanduvad aga aeglaselt ja riigiti erinevalt, mistõttu kiire kasv võib tekitada raskusi euro kasutuselevõtu inflatsioonikriteeriumiga.</li>
+            <li><strong>Filipozzi &amp; Staehr (2013):</strong> Kaetud intressipariteet kehtis Tšehhis, Ungaris ja Poolas enne globaalset finantskriisi hästi, kuid kriisi ajal ja pärast tekkisid suured kõrvalekalded; Rumeenias ei kehtinud see kunagi. Kõrvalekaldeid seostati globaalse (<code>VIX</code>) ja kohaliku (<code>CDS</code>) riskiga: Ungaris ja Poolas tõstis globaalne risk riskipreemiat, Tšehhi aga toimis turvasadamana.</li>
+            <li><strong>Meese &amp; Rogoff (1983):</strong> Autorid võrdlesid 1970. aastate vahetuskursimudelite valimiväliseid prognoose 1–12 kuu peale lihtsa eeldusega, et kurss jääb samaks (random walk). Ükski mudel ei olnud täpsem kui random walk, isegi kui mudelitele anti seletavate muutujate tegelikud tulevikuväärtused.</li>
+          </ol>
         </div>
       </div>
 
@@ -590,7 +644,7 @@
     <div id="view-fc" class="hidden">
       <div class="section-card">
         <div class="section-header">
-          <div class="section-title" id="fc-progress">Kaart 1 / 16</div>
+          <div class="section-title" id="fc-progress">Kaart 1 / 21</div>
           <span class="badge" id="fc-cat">Teooria</span>
         </div>
         <div class="flashcard" onclick="flipFC()">
@@ -634,7 +688,12 @@
       { c: "Levi Ptk 8", q: "Nimeta 4 põhjust, miks CIP-st võivad tekkida kõrvalekalded.", a: "1) Tehingukulud (neutral band), 2) Poliitiline risk, 3) Erinevad maksumäärad intressitulule ja kapitalikasumile, 4) Likviidsuserinevused." },
       { c: "Gräbner (2021)", q: "Mis on Gräbner et al. (2021) põhijäreldused avatuse mõõdikute kohta?", a: "1) Erinevad avatuse mõõdikud korreleeruvad omavahel nõrgalt (eriti muutustes Δ). 2) Seos majanduskasvuga on äärmiselt tundlik ja ebastabiilne." },
       { c: "Bussière (2006)", q: "Mida uurisid Bussière et al. (2006), mis meetodit kasutasid ja mida leidsid?", a: "Uurisid 33 riigi jooksevkontot dünaamilise paneeliga (Arellano-Bond GMM ja Anderson-Hsiao IV Nickelli nihke vastu). Leidsid: CA-l on tugev püsivus, eelarve ülejääk ja ajutine netotulu kasv (Δnet_surplus) parandavad CA-d." },
-      { c: "Demyanyk (2008)", q: "Mida leidsid Demyanyk et al. (2008) euroala riskijagamise kohta?", a: "Riskijagamine EL-is ja euroalal on piiratud ning euro kasutuselevõtt EI suurendanud sissetuleku ega tarbimise riskijagamist!" }
+      { c: "Demyanyk (2008)", q: "Mida leidsid Demyanyk et al. (2008) euroala riskijagamise kohta?", a: "Riskijagamine EL-is ja euroalal on piiratud ning euro kasutuselevõtt EI suurendanud sissetuleku ega tarbimise riskijagamist!" },
+      { c: "Begg (1998)", q: "Mis põhjustas Begg (1998) järgi Tšehhi valuutakriisi mais 1997?", a: "Fundamentaalides olid nõrkused (palgad > tootlikkus → REER ↑, CA ≈ −8% SKP-st, reservid kahanesid, eelarvet ei karmistatud), kuid kuna kõik taastus kiiresti, kaldub Begg isetäituva (2. põlvkonna) kriisi poole. Õppetund: fikseeritud kurss võib nõuda eelarve ülejääki." },
+      { c: "Valuutakriisid", q: "Mis vahe on 1. ja 2. põlvkonna valuutakriisil?", a: "1. põlvkond (Krugman 1979): jätkusuutmatu poliitika → reservid sulavad → rünnak vältimatu. 2. põlvkond (Obstfeld): mitu tasakaalu — kriis tekib, kui turg usub, et kurssi ei kaitsta (isetäituvad ootused)." },
+      { c: "Degler & Staehr (2021)", q: "Mis on dünaamiline Penni efekt ja mida leidsid Degler & Staehr (2021)?", a: "Sissetulek ja hinnatase (samas valuutas) kasvavad ajas koos → reaalne kallinemine. 11 KIE riigis 1995–2018 (PMG paneel): efekt on olemas, pikaajaline elastsus ≈ 0,5, kohanemine aeglane (~30% aastas) ja riigiti erinev." },
+      { c: "Filipozzi & Staehr (2013)", q: "Kas CIP kehtis Filipozzi & Staehri (2013) järgi KIE riikides?", a: "Enne kriisi enamasti jah (CZ, HU, PL), Rumeenias mitte kunagi. Kriisis ja pärast suured hälbed. HU & PL: globaalne risk (VIX) ↑ → kodumaine riskipreemia ↑; CZ: preemia ↓ (turvasadam)." },
+      { c: "Meese & Rogoff (1983)", q: "Mis on Meese & Rogoffi (1983) kuulus tulemus?", a: "Struktuursed vahetuskursimudelid (Frenkel-Bilson, Dornbusch-Frankel, Hooper-Morton) ega aegreamudelid ei prognoosi 1–12 kuu kurssi valimiväliselt paremini kui juhuslik ekslemine (random walk) — isegi tegelike tuleviku andmetega." }
     ];
 
     const quiz = [
@@ -673,6 +732,30 @@
         o: ["Ainult siis, kui ta on täielikult riskineutraalne", "Siis, kui Arrow-Debreu väärtpaberite hinnad on aktuaarselt õiglased: p(1)/p(2) = π(1)/π(2)", "Ainult autarkias"],
         a: 1,
         e: "Kui kindlustuse suhteline hind võrdub seisundite tõenäosuste suhtega, maandab riskikartlik tarbija kogu riski."
+      },
+      {
+        q: "7. Meese & Rogoff (1983) leidsid, et vahetuskursi parim valimiväline prognoos 1–12 kuu peale on:",
+        o: ["Dornbusch-Frankeli kleepuvate hindade mudel", "Juhuslik ekslemine (random walk) ehk tulevane kurss = tänane kurss", "Ostujõu pariteet (PPP)"],
+        a: 1,
+        e: "Ükski struktuurne ega aegreamudel ei löönud random walk'i, isegi kui neile anti tegelikud (ex-post) seletavate muutujate väärtused."
+      },
+      {
+        q: "8. Filipozzi & Staehr (2013) järgi juhtus Tšehhi riskipreemiaga, kui globaalne risk (VIX) kasvas?",
+        o: ["Riskipreemia langes — Tšehhi varad toimisid turvasadamana (safe haven)", "Riskipreemia tõusis nagu Ungaris ja Poolas", "CIP kehtis täpselt ka kriisi ajal"],
+        a: 0,
+        e: "Ungaris ja Poolas tõstis globaalne risk kodumaist riskipreemiat (flight to quality), Tšehhis aga langetas seda."
+      },
+      {
+        q: "9. Degler & Staehr (2021) hinnangul on KIE riikides hinnataseme pikaajaline elastsus sissetuleku suhtes umbes:",
+        o: ["0 (Penni efekti pole)", "0,5 ja kohanemine on aeglane", "1 ja kohanemine toimub ühe aastaga"],
+        a: 1,
+        e: "Pikaajaline elastsus on veidi alla 0,5; keskmiselt kaob aastas ~30% kõrvalekaldest ning riikide vahel on suured erinevused."
+      },
+      {
+        q: "10. Begg (1998) tõlgendab Tšehhi 1997. aasta kriisi peamiselt kui:",
+        o: ["Puhast 1. põlvkonna kriisi, mille põhjustas rahastatud eelarvepuudujääk", "Pigem isetäituvat (2. põlvkonna) kriisi nõrkade, kuid mitte katastroofiliste fundamentaalide taustal", "Kriisi, millel polnud mingit seost makropoliitikaga"],
+        a: 1,
+        e: "Nõrkused (REER ↑, suur CA puudujääk) olid olemas, aga pärast kriisi taastus kõik kiiresti — see viitab isetäituvatele ootustele."
       }
     ];
 

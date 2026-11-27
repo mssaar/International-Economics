@@ -14,6 +14,10 @@ Peamine eesmärk on materjalide analüüsimine, kokkuvõtete ja õppematerjalide
   - *Levi (peatükid 7 ja 8)* – `Levi ch07.pdf`, `Levi ch08.pdf`, `Levi-ch7+8 - slides.doc`
   - *Obstfeld & Rogoff (O&R, peatükid 1 ja 5)* – `Obstfelf & Rogoff (1996) ch. 1.pdf`, `OR_ch5.pdf`, `OR-ch1 - slides.doc`, `OR-ch5 - slides.doc`
   - *Rivera-Batiz et al. (2020)* – `Rivera-Batiz et al. (2020) International Trade Theory.pdf`, `Rivera-Batiz et al. (2020) - slides.doc`
+  - *Begg (1998)* – `Begg (1998) Pegging out - JCE.pdf`, `Begg (1998) - slides.doc`
+  - *Degler & Staehr (2021)* – `Degler  Staehr - ECOP.pdf`, `Degler  Staehr (2021) - slides.doc`
+  - *Filipozzi & Staehr (2013)* – `Filipozzi  Staehr (2013) EEE 51(1) 21-35.pdf`, `Filipozzi  Staehr (2013) - slides.doc`
+  - *Meese & Rogoff (1983)* – `Meese  Rogoff (1983) jie1983.pdf` (skaneeritud PDF, tekstikiht puudub), `Meese  Rogoff (1983) - slides.doc`
 
 ## 3. Tööviis ja stiilinõuded
 - **Selgituste tase:** Väga lihtsad, selged, lühikesed ja intuitiivsed selgitused (vältida tarbetut keerukust ja matemaatilist ülekoormust, keskenduda majanduslikule loogikale ja põhiideedele).

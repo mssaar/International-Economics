@@ -1,0 +1,139 @@
+
+
+
+International Economics ( MEC5040
+
+
+
+
+
+
+(
+
+
+
+David Begg (1998): "Pegging Out: Lessons from the Czech Exchange Rate Crisis"
+
+Journal of Comparative Economics, vol. 26, pp. 669-690
+
+
+
+1. Introduction
+
+Early to mid-1990s ( CZ = the "poster boy" in CEE
+ . "Divorce" from Slovakia in 1993
+
+Economic policies
+ . Rapid privatisation
+ . Prudent fiscal policy
+ . Fixed exchange rate peg / band
+      (
+Stability, reduction of inflation, high rates of economic growth [( Vaclav Klaus at EEA meeting in August 1996]
+
+Exchange rate crisis in May 1997
+	(
+Speculative attack / "run" on Czech koruna
+      (
+Peg / band is abandoned on 27 May 1997
+[pic]
+
+NB: No legend on first axis! (
+
+The crisis of May 1997 and its aftermath (verbatim from note to Figure 2, p. 688)
+
+     . The crisis began in the early hours of May 15 when the Crown fell sharply within the band to 5% below the central parity
+
+     . To defend the currency, the central bank engaged in substantial unsterilized intervention, reflected in reserve losses and sharply higher interest rates
+
+     . Access to Lombard credit was first restricted and then terminated
+
+     . ... an announcement was made on the evening of 26 May that the band was being abandoned in favor of a managed float, using the DM as a reference currency
+
+     . In the immediate aftermath of the crisis, Lombard credits remained closed, and interest rates remained high. Interest rate spreads were high, reflecting uncertainty in banking. Within a month, confidence improved, interest rates were eased, Lombard credit reopened, and spreads began to fall. July and August saw further consolidation.
+
+     . By the end of August 1997, real interest rates had returned to almost pre-crisis levels.
+
+NB: Lombard credit ( banks borrow from central bank using collateral
+ . Why this measure?
+
+This paper ( what were the underlying reasons for the crisis?
+2. The evolution of the Czech economy
+
+Background information for years before crisis
+
+Fixed exchange rate
+ . Jan. 1991: peg to $ with band +/- 0.5%
+ . May 1993: peg to basket 65% DM and 35% $ with band +/- 0.5%
+ . Feb. 1996: peg to same basket but band +/- 7.5%
+
+
+[pic]
+3. Theories of speculative attack
+
+Non-sustainable policy, cf. Krugman (1979) ( MEC5040: Agenor & Flood (1994)
+
+Multiple equilibria, cf. Obstfeld (1995, 1996)
+
+Contagion
+ . Fundamental ( external conditions deteriorate (spillover from other economies)
+ . Non-fundamental / sunspot ( "coordination device for expectation of market participants" (p. 672)
+           (
+      "Whatever the theoretical arguments about contagion, there is powerful empirical evidence ... that exchange rate crises in different countries are closely clustered in time."
+
+4. Competing diagnoses of causes of the crisis
+
+4.1 Pegged Exchange Rate, Continuing Inflation: Had the Exchange Rate Simply Become Overvalued?
+
+[pic]
+
+NB: REER = P / (S.P*), REER ^ = real appreciation (here!)
+
+
+
+4.2. Deteriorating Solvency and Steady Reserve Depletion
+
+[pic]
+
+Current account balance, % of GDP ( 2.2 in 1993, -0.2 in 1994, -2.9 in 1995, -8.2 in 1996
+
+4.3. Monetary Policy Issues
+
+[pic]
+
+
+4.4, 4.5 and 4.6 ( read yourself!
+
+5. How hard a landing?
+
+After switch to (managed) float in May 1997
+
+Immediate effects (see also slide #4)
+ . Nominal depreciation and so real depreciation
+ . Depletion of foreign currency reserves stopped
+
+
+Few months later
+ . Real effective exchange rate again close to the one before the crisis (due to nominal appreciation and domestic wages and prices ^)
+ . Soon the foreign currency reserves are replenished
+      (
+   Negative effects relatively small after a few months
+
+6. Conclusion (Formulations below are Karsten's interpretation of Begg's text ()
+
+1st generation vs. 2nd generation exchange rate crisis?
+
+Fundamentals?
+ . Several weaknesses in CZ economy before May 1997 (but nothing super crazy)
+ . ... although sustainability of forward path unclear
+
+Self-fulfilling expectations?
+ . Why May 1997?
+ . Many indicators return to their pre-crisis levels shortly after the crisis
+
+
+Both types of crises possible ( forward-looking components important
+	(
+Begg tilts towards self-fulfilling crisis
+
+Begg ( perhaps fundamentals including budget balance need to be super strong to avoid self-fulfilling crises ( some evidence for this conclusion from following Asian crisis
+ . NB: Estonian fixed exchange rate / currency board

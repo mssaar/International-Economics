@@ -5,7 +5,7 @@ See repositoorium sisaldab rahvusvahelise majandusteaduse õppematerjale, teadus
 ## 🚀 Mugavad viisid konspekti lugemiseks ja õppimiseks
 
 1. 🌐 **[index.html](index.html) – Interaktiivne veebileht & õppekeskkond** *(Kõige mugavam!)*
-   - Sisaldab **teemade vahekaarte**, **kiire otsingu kasti**, **16 mälukaarti (Flashcards)**, **enesekontrolli kiirtesti (Quiz)** ning **heledat/tumedat vaadet**.
+   - Sisaldab **teemade vahekaarte**, **kiire otsingu kasti**, **21 mälukaarti (Flashcards)**, **enesekontrolli kiirtesti (Quiz)** ning **heledat/tumedat vaadet**.
    - **Avamine arvutis:** tee topeltklõps failil `index.html` (avaneb otse brauseris).
    - **Avamine veebis (GitHub Pages):** https://mssaar.github.io/International-Economics/
 2. 📄 **[VAHEEKSAMI_KOKKUVOTE.pdf](VAHEEKSAMI_KOKKUVOTE.pdf)** – Puhtalt vormindatud PDF-dokument (mugav telefonis, tahvlis või väljaprindituna lugemiseks).
@@ -24,3 +24,7 @@ See repositoorium sisaldab rahvusvahelise majandusteaduse õppematerjale, teadus
   - *Gräbner et al. (2021)* – Majandusliku avatuse mõõdikud (*de jure* vs *de facto*) ja majanduskasv.
   - *Bussière et al. (2006)* – Jooksevkonto dünaamika OECD ja uutes EL riikides (dünaamiline paneel, GMM).
   - *Demyanyk et al. (2008)* – Riskijagamine euroalal (EMU).
+  - *Begg (1998)* – Tšehhi 1997. aasta valuutakriis (fikseeritud kurss, 1. vs 2. põlvkonna kriisid).
+  - *Degler & Staehr (2021)* – Dünaamiline Penni efekt ja hindade/sissetulekute konvergents KIE riikides (PMG paneel).
+  - *Filipozzi & Staehr (2013)* – Kaetud intressipariteet (CIP) nelja KIE riigis enne ja pärast globaalset finantskriisi.
+  - *Meese & Rogoff (1983)* – Vahetuskursimudelite prognoosivõime vs juhuslik ekslemine (random walk).

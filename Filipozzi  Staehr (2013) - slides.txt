@@ -1,0 +1,221 @@
+
+
+Covered Interest Parity and the Global Financial Crisis        in Four Central and Eastern European Countries
+
+Fabio Filipozzi & Karsten Staehr (2013)
+
+Eastern European Economics, vol. 51, no. 1, pp. 21-35
+
+
+Küsimus
+ . How well does CIP hold in four CEE countries with floating exchange rate
+    . ...before and after the global financial crisis?
+
+Menu
+ 1. Introduction
+ 2. Briefly on Covered Interest Parity (CIP)
+ 3. Data
+ 4. Deviations from CIP (graphs and discussion)
+ 5. Explaining deviations from CIP
+ 6. Final comments
+1. Introduction
+
+Efficient Market Hypothesis (EMH) = financial markets are informationally efficient
+      (
+Arbitrage (+ rational expectations)
+	(
+Prices reflect ("contain") all information available
+
+
+Discussion
+
+ . Stiglitz and others ( if information acquisition costly ( EMH not possible (as no incentive to acquire information)
+    . Fama and friends ( close enough!
+
+ . Assumptions always satisfied?
+    . Transaction costs, government regulation
+    . Crisis times ( informational confusion, liquidity squeeze, default risk
+
+ . Empirical question ( result might vary across markets and time horizons...
+This paper
+ . Test of hypothesis of Covered Interest rate Parity (CIP) in Central and Eastern European countries that operate floating exchange rates
+    . Czech Republic, Hungary, Poland, Romania
+    . Time sample ( period before and after the global financial crisis
+
+Why CIP?
+ . CIP important test of EMH ( in theory almost risk-less arbitrage
+ . CIP important in practice
+    . Forward contracts used by firms in countries as they are part of European value-chains and the countries have floating exchange rates
+
+Literature
+ . Many studies of CIP
+ . Studies of CIP in rich countries around global financial crisis
+ . Studies of CIP in transition / post-communist countries ( degree of convergence / integration in (global) financial market
+ . No studies of CIP in transition / post-communist countries around global financial crisis (
+
+Contributions of paper
+ . Sample ( four transition countries before, during and after global financial crisis
+ . Link empirical evidence and policy measures undertaken in the countries
+ . Model deviations from CIP (e.g. using risk measures)
+
+
+2. Briefly on Covered Interest Parity (CIP)
+
+Consider investment with holding period / investment horizon = h
+
+CIP ( same (safe) return whether investment in domestic(ally) denominated asset or in foreign (denominated) asset
+
+[pic]
+
+[pic] 	= interest rate of domestic (denominated) asset at time t
+[pic] 	= interest rate foreign (denominated) asset
+[pic] 	= Spot exchange rate at time t (domestic / foreign)
+[pic]	= forward exchange rate at time t for h periods ahead (domestic / foreign)
+
+NB1: Forward exchange and spot exchange in same contract ( swap
+
+NB2: In principle no risks involved ( expect CIP to hold very closely
+
+CIP approximation
+
+[pic]
+
+ . Forward premium (h periods horizon, annualised) = [pic]
+ . Interest differential (per year) = [pic]
+
+CIP in words ( forward premium = interest differential
+
+Deviations from the CIP for the h-year holding period:
+
+[pic]
+
+Tests of CIP ( tests of [pic] = 0
+
+ . [pic] ( total return from foreign assets higher than return from domestic assets ( foreign risk / liquidity premium
+ . [pic] ( return from domestic assets higher than total return from foreign assets ( domestic risk / liquidity premium
+
+   NB: Karsten today ( would have turned the sign of the deviation!
+
+
+
+3. Data ( including empirical notation
+
+Bloomberg data
+
+ . Czech Republic, Hungary, Poland and Romania
+ . Monthly data
+ . 2004-2011
+
+Variables
+
+ . 3-month forward premium ( domestic per E
+
+ . Interest differential = 3-month domestic interbank rate - 3-month Euribor rate
+
+ . DEV = Forward premium - Interest differential
+
+    . DEV > 0 ( total return from foreign assets higher than return from domestic assets
+
+ . VIX = market's expectation of volatility of US equities derived from options on the S&P500 index over the next month ( "global risk" / global risk perception / pricing of global risk
+
+ . CDS = CDS spread on 5-years government bonds / market pricing of the default risk ( "local risk" / local risk perception / pricing of local risk
+VIX and CDS closely correlated
+ . Idea ( remove VIX variation from CDS
+
+OLS regression for each country
+
+CDS = Constant + b·VIX + CDSU
+
+CDSU = orthogonal component of CDS ( country-specific / idiosyncratic risk
+ . NB: CDSU estimated ( should in principle adjust standard errors...
+
+Time series properties of all variables ( dependent on time sample, quite often I(0) (
+
+
+4. Deviations from covered interest parity
+
+Graphs
+ . Forward premium
+ . Interest differential
+ . Deviation from CIP = Forward premium - Interest differential
+
+Figure 1a. Annualised 3-month forward premium and interest rate spread, percent. Deviation from the CIP, percentage points. Czech Republic. Monthly data
+[pic]
+
+DEV > 0 ( return from foreign currency higher than for domestic
+Figure 1b. Annualised 3-month forward premium and interest rate spread, percent. Deviation from the CIP, percentage points. Hungary. Monthly data
+[pic]
+
+Figure 1c. Annualised 3-month forward premium and interest rate spread, percent. Deviation from the CIP, percentage points. Poland. Monthly data [pic]
+Figure 1d. Annualised 3-month forward premium and interest rate spread, percent. Deviation from the CIP, percentage points. Romania. Monthly data [pic]
+Conclusions from graphs
+ . Striking differences across the countries: CZ vs. (HU, PL) vs. RO
+ . Something happens around global financial crisis
+ . Different developments afterwards
+
+Central bank measures
+ . CZ ( no measures!
+ . HU ( Sept. 2008 - Feb. 2009: 5 packages ( Hungarian CB counterpart in swap operations with domestic banks
+ . PL ( after Lehman Brothers: "Confidence Pact" ( PZL and weekly swap operations
+ . RO ( no measures, but benefited from Vienna initiative
+
+
+
+5. Explaining deviations from CIP ("explaining" is not a good word here!
+
+Explain DEV = deviation from CIP
+
+DEV = Constant + ?·VIX' + ?·CDSU' + ?·SPREAD' + ?
+
+SPREAD = interest rate differential ( in case not one-to-one adjustment (control variable)
+
+NB: Averages removed from explanatory variables' ( possible to interpret size of Constant, i.e. time-invariant risk/liquidity premium, across countries
+
+Table 2: Results of OLS estimations of deviation from the CIP
+  |Constant |VIX' |CDSU' |SPREAD' |R2 |Sample | |Czech Republic  |-0.042
+(0.031) |0.009*
+(0.005) |-0.255**
+(0.118) |-0.107**
+(0.048) |0.360 |2006:5-2011:9 | |Hungary |-0.257***
+(0.056) |-0.027***
+(0.009) |-0.184***
+(0.066) |0.008
+(0.028) |0.427 |2004:1-2011:9 | |Poland |-0.292***
+(0.042) |-0.018***
+(0.005) |-0.327***
+(0.094) |-0.038
+(0.027) |0.499 |2004:1-2011:9 | |Romania |-1.188***
+(0.172) |0.037
+(0.024) |0.372
+(0.225) |-0.024
+(0.052) |0.178 |2004:6-2011:9 | |Notes: Newey-West standard errors are shown in brackets. Superscripts ***, **, * denote that the coefficient estimate is statistically different from 0 at the 1%, 5% and 10% level of significance, respectively.
+
+Findings
+ . CZ: domestic risk ~ domestic risk/liquidity premium ^, foreign risk ~ domestic risk/liquidity premium v (safe haven?)
+ . HU & PL: foreign and domestic risk ~ domestic risk premium
+ . RO ( enormous constant domestic risk/liquidity premium (but nothing else)
+
+
+
+6. Conclusions
+
+Summary
+ . For Romania CIP never holds ( forward markets have never functioned efficiently
+ . For HU, PL and CZ, CIP holds before global financial crisis, but not after
+ . Possible factors
+    . HU and PL affected by foreign and domestic risk measures
+    . CZ not really affected by foreign risk measure
+
+Perspectives
+ . EMH / CIP does not hold during and after the global financial crisis
+    . Problem for importers, exporters, investors?
+ . Will it hold when stability returns to these countries?
+    . More research (cf. Griffoli & Ranaldo 2010) ( understand importance of liquidity, counter-party risk, currency pairs etc. also for CEE countries
+-----------------------
+Deviation from CIP
+
+Interest differential
+
+Forward premium
+
+
