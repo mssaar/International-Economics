@@ -395,11 +395,77 @@
     .paper-body {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 30px;
+      gap: 18px 26px;
     }
 
     .paper-col-full {
       grid-column: 1 / -1;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+    }
+
+    .brief-item {
+      min-width: 0;
+    }
+
+    .brief-item--surprise {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--takeaway-bg);
+      border: 1px solid var(--accent-border);
+    }
+
+    .more-details {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .more-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+
+    .more-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-details summary::before {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .more-details[open] summary::before {
+      content: "−";
+    }
+
+    .more-details summary:hover {
+      color: var(--text);
+    }
+
+    .more-details-body {
+      margin-top: 14px;
     }
 
     .subhead {
@@ -686,7 +752,7 @@
     @media (max-width: 740px) {
       body { padding: 18px 14px 48px; }
       .paper { padding: 20px 18px; }
-      .paper-body { grid-template-columns: 1fr; gap: 18px; }
+      .paper-body, .brief-grid { grid-template-columns: 1fr; gap: 16px; }
       .overview-block { padding: 16px; }
     }
 
@@ -709,7 +775,7 @@
     <header class="site-header">
       <div class="title-group">
         <h1>Empiirilised artiklid</h1>
-        <p class="subtitle">Rahvusvaheline majandusteadus (MEC5040) — 7 kohustusliku empiirilise teadusartikli kokkuvõtted.</p>
+        <p class="subtitle">7 empiirilist teadusartiklit lühidalt: põhiküsimus, metodoloogia, põhisõnum ja kas tulemus on üllatav.</p>
       </div>
       <div class="header-actions">
         <button id="toggle-extra-btn" class="btn-subtle" type="button" aria-expanded="false" aria-controls="extra-materials" onclick="toggleExtras()">
@@ -750,110 +816,121 @@
       <section id="overview-section" class="overview-block" aria-label="7 artiklit ühe pilguga">
         <div class="overview-head">
           <h2>7 artiklit ühe pilguga</h2>
-          <span class="overview-note">Klõpsa real, et hüpata kokkuvõtteni</span>
+          <span class="overview-note">Klõpsa real, et hüpata artikli juurde</span>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
                 <th>Artikkel</th>
-                <th>Põhiteema</th>
-                <th>Valim ja meetod</th>
-                <th>Peamine tulemus</th>
+                <th>Põhiküsimus</th>
+                <th>Metodoloogia</th>
+                <th>Põhisõnum</th>
+                <th>Kas üllatav?</th>
               </tr>
             </thead>
             <tbody>
               <tr class="overview-row" onclick="jumpToPaper('paper-grabner')">
                 <td>Gräbner et al. (2021)</td>
-                <td>Majanduslik avatus</td>
-                <td>216 riiki (1965–2019); korrelatsioonid ja kasvuregressioonid (5-a FE, 1-a FD)</td>
-                <td>Avatuse mõõdikud korreleeruvad nõrgalt (eriti muutustes) ja kasvuseos on väga habras.</td>
+                <td>Kas avatuse mõõdikud kattuvad ja seostuvad kasvuga?</td>
+                <td>216 riiki (1965–2019); korrelatsioonid ja kasvuregressioonid (FE, FD)</td>
+                <td>Mõõdikud korreleeruvad nõrgalt (eriti <code>Δ</code>) ja kasvuseos on väga habras.</td>
+                <td><strong>Osaliselt jah</strong> — „avatus” pole ühene mõiste.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-bussiere')">
                 <td>Bussière et al. (2006)</td>
-                <td>Jooksevkonto dünaamika</td>
-                <td>33 riiki (21 OECD + 12 KIE, 1980–2002); dünaamiline paneel (LSDV, IV, AB GMM)</td>
-                <td>O&amp;R mudelit ei saa ümber lükata; CA&#8209;l on tugev püsivus ja eelarve ülejääk parandab CA&#8209;d.</td>
+                <td>Kas O&amp;R mudel seletab OECD ja uute EL riikide CA&#8209;d?</td>
+                <td>33 riiki (1980–2002); dünaamiline paneel (LSDV, IV, AB GMM)</td>
+                <td>O&amp;R mudelit ei saa ümber lükata; CA on püsiv ja eelarve ülejääk parandab CA&#8209;d.</td>
+                <td><strong>Ei</strong> — kinnitab teooriat ja tavaloogikat.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-demyanyk')">
                 <td>Demyanyk et al. (2008)</td>
-                <td>Riskijagamine euroalal</td>
-                <td>EL ja EMU (1995–1999 vs 2000–2006); rist- ja paneelregressioonid (GDP vs GNI ja C)</td>
-                <td>Riskijagamine on madal; tarbimist silutakse rohkem kui tulu; euro tulek seda ei suurendanud.</td>
+                <td>Kas euro suurendas EL&#8209;is riskijagamist?</td>
+                <td>EL ja EMU (1995–1999 vs 2000–2006); rist- ja paneelregressioonid</td>
+                <td>Riskijagamine on madal ja <strong>euro tulek seda ei suurendanud</strong>.</td>
+                <td><strong>Jah, väga</strong> — teooria ennustas vastupidist.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-meese')">
                 <td>Meese &amp; Rogoff (1983)</td>
-                <td>Vahetuskursi prognoos</td>
-                <td>USD vs GBP, DEM, JPY (1973–1981); valimiväline 1–12 kuu RMSE võrdlus</td>
-                <td>Ükski struktuurne ega aegridade mudel ei löö juhuslikku ekslemist (<em>random walk</em>).</td>
+                <td>Kas mudelid ennustavad kurssi paremini kui <em>random walk</em>?</td>
+                <td>USD vs GBP, DEM, JPY (1973–1981); 1–12 kuu <em>out-of-sample</em> RMSE</td>
+                <td>Ükski mudel ei löö <em>random walk</em>’i (isegi tegelike tulevikuandmetega).</td>
+                <td><strong>Esmapilgul jah</strong> — turuefektiivsus aga seletab selle ära.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-filipozzi')">
                 <td>Filipozzi &amp; Staehr (2013)</td>
-                <td>CIP ja finantskriis KIE-s</td>
-                <td>CZ, HU, PL, RO (2004–2011); 3-kuu CIP kõrvalekalle ja OLS (VIX, CDSU)</td>
-                <td>RO-s CIP ei kehti kunagi; CZ/HU/PL kehtis enne 2008. a kriisi, kuid katkes kriisis.</td>
+                <td>Kas CIP kehtis 4 KIE riigis enne ja pärast 2008. a kriisi?</td>
+                <td>CZ, HU, PL, RO (2004–2011); 3-kuu CIP hälve ja OLS (VIX, CDSU)</td>
+                <td>RO&#8209;s ei kehti kunagi; CZ/HU/PL kehtis enne kriisi, kuid katkes kriisis.</td>
+                <td><strong>Osaliselt jah</strong> — ka riskivaba arbitraaž katkes kriisis.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-begg')">
                 <td>Begg (1998)</td>
-                <td>Tšehhi valuutakriis 1997</td>
-                <td>Tšehhi juhtumiuuring (1991–1997); 1. vs 2. põlvkonna kriisiteooriad</td>
-                <td>Kriis oli pigem 2. põlvkonna (isetäituvate ootuste) laadi; mõjud jäid lühikeseks.</td>
+                <td>Mis põhjustas Tšehhi 1997. a valuutakriisi?</td>
+                <td>Tšehhi 1991–1997 juhtumiuuring (1. vs 2. põlvkonna teooriad)</td>
+                <td>Pigem 2. põlvkonna (isetäituvate ootuste) kriis; taastumine oli kiire.</td>
+                <td><strong>Jah</strong> — korras eelarvega „eeskujuriik” langes ikkagi rünnaku alla.</td>
               </tr>
               <tr class="overview-row" onclick="jumpToPaper('paper-degler')">
                 <td>Degler &amp; Staehr (2021)</td>
-                <td>Dünaamiline Penni efekt</td>
-                <td>11 KIE EL riiki vs EU15 (1995–2018); Pooled Mean Group (PMG) paneel</td>
-                <td>Pikaajaline elastsus ~0,44–0,50; kohanemine on aeglane (~30% aastas) ja riigiti erinev.</td>
+                <td>Kas KIE&#8209;s kehtib dünaamiline Penni efekt ja kui kiiresti?</td>
+                <td>11 KIE EL riiki vs EU15 (1995–2018); Pooled Mean Group (PMG)</td>
+                <td>Pikaajaline elastsus ~0,44–0,50; kohanemine aeglane (~30% aastas).</td>
+                <td><strong>Ei</strong> — kinnitab teooriat, üllatav on vaid kohanemise aeglus.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- 7 Detailed Article Summaries -->
-      <section class="articles-list" id="articles-list" aria-label="Artiklite üksikasjalikud kokkuvõtted">
+      <!-- 7 Concise 4-Point Article Summaries -->
+      <section class="articles-list" id="articles-list" aria-label="Artiklite lühikokkuvõtted">
 
         <!-- 1. GRÄBNER ET AL. (2021) -->
         <article id="paper-grabner" class="paper" data-paper="grabner">
           <div class="paper-head">
             <div>
               <h2 class="paper-title">1. Gräbner, Heimberger, Kapeller &amp; Springholz (2021)</h2>
-              <p class="paper-citation"><em>Understanding economic openness: a review of existing measures</em> · Review of World Economics, vol. 157, no. 2, pp. 87–120</p>
+              <p class="paper-citation"><em>Understanding economic openness: a review of existing measures</em> · Review of World Economics, 157(2), 87–120</p>
             </div>
             <span class="topic-tag">Majanduslik avatus</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>Rahvusvaheline majandusteadus uurib majanduslikku avatust (kui palju välismaised osapooled saavad või tegelikult osalevad kodumaises majanduses). Autorid küsivad kolm põhiküsimust: millised avatuse mõõdikud eksisteerivad, kas need korreleeruvad omavahel ning kas tulemused majanduskasvu regressioonides sõltuvad valitud mõõdikust?</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Reaalne vs finantsavatus:</strong> Kaupade ja teenuste kaubandus vs piiriülesed kapitalivood ja omand (tööjõu liikumist ja ideid artikkel ei kata).</li>
-                <li><strong>De jure vs de facto:</strong> Seadused ja piirangud (nt tariifid) vs tegelikud majandusmahud. Järeldused võivad olla täiesti erinevad (nt USA-s oli vähe kaubanduspiiranguid, kuid kaubanduse osakaal SKP-st suhteliselt väike). Lisaks on olemas <strong>hübriidindeksid</strong> (nt KOF), mis segavad mõõdikuid kokku.</li>
-                <li><strong>Bruto vs lisandväärtus:</strong> Kaubandus on brutomõõdik, SKP aga netomõõdik (lisandväärtus). Kui riik impordib auto, värvib sellele triibu peale ja ekspordib tagasi, on brutokaubandus suur, kuid tegelik lisandväärtus pisike.</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Millised majandusliku avatuse mõõdikud olemas on, kas need korreleeruvad omavahel ja kas avatus on seotud majanduskasvuga?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Andmebaas:</strong> 216 riiki perioodil <strong>1965–2019</strong> (katvus erineb näitajati); kirjeldavas analüüsis rühmitatakse riike ka majandusliku keerukuse järgi (Hidalgo &amp; Hausmann — madal, keskmine, kõrge).</li>
-                <li><strong>Korrelatsioonianalüüs:</strong> Testitakse mõõdikute omavahelist seost nii <strong>tasemetes</strong> kui ka <strong>esimestes diferentsides (<code>Δ</code>)</strong>, sest paljudel avatuse aegridadel on trend või ühikjuur.</li>
-                <li><strong>Kasvuregressioonid:</strong> Hinnatakse 1) 5-aasta keskmisi tasemeid riigi fikseeritud efektidega (<code>FE</code>) ning 2) aastaseid esimesi diferentse (<code>FD</code>, ilma <code>FE</code>-ta). Korraga pannakse mudelisse ainult üks avatuse mõõdik koos kontrollmuutujatega.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>216 riigi andmebaas (1965–2019); <em>de jure</em> vs <em>de facto</em> ja reaal- vs finantsmõõdikute korrelatsioonid (tasemetes ja <code>Δ</code>) ning kasvuregressioonid (5-aasta <code>FE</code> ja aastased <code>FD</code>).</p>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Üldtrend:</strong> Majanduslik avatus on ajas kasvanud (vähemalt kuni 2017. aastani), kuid erinevused riigigruppide ning reaalse ja finantsavatuse vahel on suured.</li>
-                <li><strong>Nõrk korrelatsioon mõõdikute vahel:</strong> Tasemetes on osaliselt korrelatsiooni, kuid <strong>kaubandus- ja finantsavatus korreleeruvad omavahel vähe</strong> (KOF korreleerub üksikmõõdikutega iseenesestmõistetavalt, sest sisaldab neid). <strong>Muutustes (<code>Δ</code>) on korrelatsioon eri mõõdikute vahel väga nõrk.</strong></li>
-                <li><strong>Kasvuregressioonid on äärmiselt tundlikud:</strong> Nii 5-aasta tasemetes kui ka aastastes muutustes sõltub tulemus täielikult valitud mõõdikust — esineb palju ebaloogilisi märke ja vähe statistiliselt olulisi seoseid.</li>
-                <li><strong>Ökonomeetrilised probleemid:</strong> Viiteaegade valik (<em>lag structure</em>), pöördkausaalsus (<em>reverse causality</em>) ja välja jäetud muutujate nihe (sh viitajaga sõltuva muutuja puudumine).</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Eri avatuse mõõdikud korreleeruvad nõrgalt (eriti muutustes <code>Δ</code>) ja seos majanduskasvuga on äärmiselt habras — tulemus sõltub täielikult valitud mõõdikust.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Osaliselt jah.</strong> Tavaliselt eeldatakse, et „avatus” on üheselt mõõdetav ja selgelt kasvuga seotud, kuid tegelikult annavad eri mõõdikud (nt bruto vs lisandväärtus, <em>de jure</em> vs <em>de facto</em>) väga erineva pildi.</p>
             </div>
           </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Ühtegi universaalset avatuse mõõdikut ei ole — näitaja valik on teooriapõhine (<em>theory-laden</em>). Majandusliku avatuse ja majanduskasvu vahelise seose empiiriline näitamine on äärmiselt habras ning sõltub tugevalt sellest, millist mõõdikut kasutada.
-          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <ul>
+                  <li><strong>Mõõdikute jaotus:</strong> Reaalne (kaubandus) vs finants (kapitalivood, omand); <em>de jure</em> (tariifid, seadused) vs <em>de facto</em> (tegelikud mahud) + hübriidindeksid (KOF).</li>
+                  <li><strong>Bruto vs lisandväärtus:</strong> Auto importimine, triibu värvimine ja edasieksportimine näitab suurt brutokaubandust, aga pisikest lisandväärtust.</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>Kasvuregressioonide probleemid:</strong> Palju ebaloogilisi märke ja vähe olulisi seoseid; viiteaegade struktuur, pöördkausaalsus ja välja jäetud muutujad.</li>
+                  <li><strong>Märkus:</strong> Avatuse mõõdiku valik on teooriapõhine (<em>theory-laden</em>).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
         <!-- 2. BUSSIÈRE ET AL. (2006) -->
@@ -861,42 +938,45 @@
           <div class="paper-head">
             <div>
               <h2 class="paper-title">2. Bussière, Fratzscher &amp; Müller (2006)</h2>
-              <p class="paper-citation"><em>Current account dynamics in OECD countries and in the New EU Member States: an intertemporal approach</em> · Journal of Economic Integration, vol. 21, no. 3, pp. 593–618</p>
+              <p class="paper-citation"><em>Current account dynamics in OECD countries and in the New EU Member States: an intertemporal approach</em> · J. of Economic Integration, 21(3), 593–618</p>
             </div>
             <span class="topic-tag">Jooksevkonto</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>Kas Obstfeld &amp; Rogoffi (1996, 1. ptk) intertemporaalne jooksevkonto mudel (tarbimise silumine üle aja: headel aegadel <code>CA ↑</code>, oodatavate paremate aegade korral <code>CA ↓</code>) seletab OECD riikide ja suurte defitsiitidega uute EL liikmesriikide jooksevkontosid?</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Lihtsam lähenemine:</strong> Paljud varasemad uuringud pidid keeruliselt prognoosima tulevikutoodangut; autorid väldivad seda lihtsama dünaamilise mudeliga.</li>
-                <li><strong>Kaks olulist laiendust O&amp;R mudelile:</strong> 1) <strong>tarbimisharjumuste püsivus (<em>habit persistence</em>)</strong> toob mudelisse eelmise perioodi jooksevkonto <code>CAₜ₋₁</code>; 2) <strong>likviidsuspiirangud</strong> rikuvad <em>Ricardian equivalence</em>’i, mistõttu valitsuse eelarvetasakaal mõjutab jooksevkontot.</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Kas Obstfeld &amp; Rogoffi intertemporaalne jooksevkonto mudel (koos harjumuste püsivuse ja eelarve mõjuga) seletab OECD ja uute EL riikide jooksevkontot?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Valim:</strong> <strong>33 riiki</strong> (21 OECD riiki + 10 uut EL liikmesriiki + Bulgaaria ja Rumeenia), aastased andmed <strong>1980–2002</strong> (tasakaalustamata paneel, IMF WEO andmebaas).</li>
-                <li><strong>Muutujad:</strong> Sõltuv muutuja on <code>CA / GDP</code>. Selgitavad muutujad: hilistatud jooksevkonto <code>CAₜ₋₁</code>, eelarve ülejääk (<em>fiscal surplus</em>), <code>Δnet_surplus</code> (tabelites <code>Δnet_output</code>), suhteline sissetulek, investeeringute määr ja valitsuskulude määr.</li>
-                <li><strong><code>Δnet_surplus</code> sisu:</strong> <code>net_surplus = suhteline SKP − investeeringud − valitsuskulud</code> (võrreldes valimi keskmisega) ehk kodumaine toodang, mis jääb üle eratarbimiseks. Selle kasv tähendab ajutiselt rohkem ressursse sel aastal.</li>
-                <li><strong>Hindajad (Nickelli nihke vastu):</strong> Kuna <code>CAₜ₋₁</code> tekitab tavalises fikseeritud efektidega mudelis (<strong>LSDV</strong>) <strong>Nickelli nihke</strong> (ja võimaliku endogeensuse), kasutatakse lisaks <strong>Anderson-Hsiao IV</strong> ja <strong>Arellano-Bond GMM</strong> meetodeid. Pikaajalised mõjud: <code>β / (1 − α)</code>.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>33 riiki (21 OECD + 12 uut EL/kandidaatriiki, 1980–2002); dünaamiline paneel (<code>CAₜ₋₁</code>) kolme hindajaga: LSDV, Anderson-Hsiao IV ja Arellano-Bond GMM (Nickelli nihke vastu).</p>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Tugev püsivus (<em>persistence</em>):</strong> <code>CAₜ₋₁</code> koefitsient on suur ja oluline (LSDV <code>0,58</code>; IV <code>0,71</code>; GMM <code>0,30</code>) — jooksevkonto reageerib fundamentaalidele järk-järgult tarbimisharjumuste tõttu.</li>
-                <li><strong>Intertemporaalne efekt toimib:</strong> <code>Δnet_surplus</code> (<code>Δnet_output</code>) parandab jooksevkontot (LSDV <code>0,41</code>; IV <code>0,40</code>; GMM <code>0,19</code>) — ajutisest lisatulust säästetakse osa tulevikuks.</li>
-                <li><strong>Eelarve ülejääk parandab CA-d:</strong> Lühiajaline mõju on positiivne (LSDV <code>0,09</code>; IV <code>0,25</code>) — eelarvedefitsiit süvendab jooksevkonto puudujääki (<em>Ricardian equivalence</em> ei kehti täielikult).</li>
-                <li><strong>Investeeringud ja suhteline tulu:</strong> Kõrgem investeeringute osakaal viib jooksevkonto puudujääki (<code>-0,41</code> kuni <code>-0,68</code>); kõrgem suhteline tulu seostub parema jooksevkontoga (kiirelt kasvavad madalama tuluga uued EL riigid laenavad sisse).</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Intertemporaalset mudelit ei saa ümber lükata: ajutine vaba tulu kasv (<code>Δnet_surplus</code>) ja eelarve ülejääk parandavad jooksevkontot, kuid <code>CA</code>&#8209;l on tugev püsivus (<em>habit persistence</em>).</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Ei ole üllatav.</strong> Tulemused klapivad hästi O&amp;R teooria ja majandusloogikaga (tarbimise silumine, tarbimisharjumuste inerts ja eelarvedefitsiidi mõju <code>CA</code>&#8209;le).</p>
             </div>
           </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Uuring ei saa ümber lükata O&amp;R intertemporaalset mudelit, jooksevkonto püsivust (<em>habit formation</em>) ega eelarvetasakaalu mõju. Empiiriline uuring ei "tõesta" teooriat lõplikult (ja paljud regressorid võivad olla endogeensed), kuid mudel kirjeldab nii OECD kui uute EL riikide jooksevkonto dünaamikat hästi.
-          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <ul>
+                  <li><strong>Püsivus (<code>CAₜ₋₁</code>):</strong> LSDV <code>0,58</code>, IV <code>0,71</code>, GMM <code>0,30</code> (pikaajalised mõjud: <code>β / (1 − α)</code>).</li>
+                  <li><strong><code>Δnet_surplus</code> (tabelis <code>Δnet_output</code>):</strong> Suhteline SKP miinus investeeringud ja valitsuskulud; positiivne mõju (LSDV <code>0,41</code>, IV <code>0,40</code>, GMM <code>0,19</code>).</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>Eelarve ja investeeringud:</strong> Eelarve ülejääk parandab CA&#8209;d (LSDV <code>0,09</code>, IV <code>0,25</code>; <em>Ricardian equivalence</em> ei kehti); investeeringute määr viib CA defitsiiti (<code>-0,41</code> kuni <code>-0,68</code>).</li>
+                  <li><strong>Metoodiline piirang:</strong> Empiiriline uuring ei „tõesta” teooriat lõplikult ja paljud regressorid võivad olla endogeensed.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
         <!-- 3. DEMYANYK ET AL. (2008) -->
@@ -908,42 +988,41 @@
             </div>
             <span class="topic-tag">Riskijagamine</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>O&amp;R 5. peatüki teooria ennustab, et täieliku finantsintegratsiooni korral seotakse riigi tarbimine lahti riigi enda SKP kõikumistest (<em>decoupling</em>) ja seotakse kogu integratsiooniala toodanguga. Autorid testivad, kas 1990ndate lõpu finantsintegratsioon ja <strong>euro kasutuselevõtt</strong> suurendasid sissetuleku ja tarbimise riskijagamist EL-is ja euroalal (EMU).</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Kaks kanalit:</strong> 1) <strong>Sissetuleku silumine</strong> (<code>GDP → GNI</code>) toimub läbi välisvaradelt saadava netoteguritulu (võlakirjad, aktsiad, FDI); 2) <strong>Tarbimise silumine</strong> (<code>GDP → C</code>) hõlmab lisaks ka säästmist ja laenamist (krediiditurg).</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Kas EL&#8209;i finantsintegratsioon ja euro kasutuselevõtt suurendasid riikidevahelist sissetuleku (<code>GNI</code>) ja tarbimise (<code>C</code>) riskijagamist?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Kaks perioodi:</strong> Euro-eelne periood <strong>1995–1999</strong> vs euro-järgne periood <strong>2000–2006</strong> (euroala riigid, vanad EL riigid, uued EL riigid ja kogu EL).</li>
-                <li><strong>Ristandmete ja paneelregressioonid</strong> (riigi fikseeritud efektidega; Asdrubali, Sørensen &amp; Yosha metoodika):</li>
-              </ul>
-              <div class="formula">
-                Δlog GNIᵢₜ − Δlog GNIₜ = μᵢ + κ · (Δlog GDPᵢₜ − Δlog GDPₜ) + εᵢₜ<br>
-                Riskijagamise määr = 1 − κ   (täielik silumine: κ = 0 ⇒ 100%)
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>Ristandmete ja paneelregressioonid enne eurot (1995–1999) vs pärast eurot (2000–2006); mõõdetakse, kui palju riigi <code>GNI</code> ja <code>C</code> on oma <code>SKP</code> šokkidest lahti seotud (<code>1 − κ</code>).</p>
+            </div>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Riskijagamine on EL&#8209;is ja euroalal madal (tarbimist silutakse rohkem kui sissetulekut) ning <strong>euro tulek ei suurendanud riskijagamist</strong>.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Jah, väga üllatav.</strong> O&amp;R 5. ptk teooria järgi pidanuks ühisraha ja finantsintegratsioon riskijagamist selgelt suurendama, kuid seda ei juhtunud ja täpsed põhjused jäävad ebaselgeks.</p>
+            </div>
+          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <div class="formula" style="margin-top:0;">Δlog GNIᵢₜ − Δlog GNIₜ = μᵢ + κ · (Δlog GDPᵢₜ − Δlog GDPₜ) + εᵢₜ<br>Riskijagamine = 1 − κ  (täielik silumine: κ = 0 ⇒ 100%)</div>
+                <ul>
+                  <li><strong>Kaks kanalit:</strong> Sissetuleku silumine (<code>GDP → GNI</code>, välisvarade netotulu) ja tarbimise silumine (<code>GDP → C</code>, lisaks säästmine/laenamine).</li>
+                </ul>
               </div>
-              <ul>
-                <li>Sama võrrandit hinnatakse ka tarbimise (<code>C</code>) jaoks. Lisaks testitakse, kas suuremad riigispetsiifilised välisvarade portfellid selgitavad paremat riskijagamist.</li>
-              </ul>
+              <div>
+                <ul>
+                  <li><strong>Suurusjärgud (EMU):</strong> Tarbimise silumine ~42–53%, sissetuleku silumine 1995–1999 nullilähedane ja 2000–2006 vaid ~15,7% (tugevalt alla USA osariikide taseme).</li>
+                  <li><strong>Välisvarad:</strong> Suuremate välisvarade portfellide ja parema riskijagamise vahel selget seost ei leitud.</li>
+                </ul>
+              </div>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Üldine riskijagamine on madal:</strong> Nii EL-is kui ka euroalal on riskijagamine piiratud ja jääb tugevalt alla USA osariikide vahelisele riskijagamisele (Euroopa riikide piiriülene ettevõtete ja varade omand on endiselt väike).</li>
-                <li><strong>Tarbimist silutakse rohkem kui sissetulekut:</strong> Paneelihinnangutes oli euroalal tarbimise riskijagamine ~42–53%, samas kui sissetuleku riskijagamine oli 1995–1999 nullilähedane ja 2000–2006 vaid ~15,7%. Uutes EL riikides oli tarbimise silumine eriti madal (krediidibuum võimendas tarbimist koos SKP kasvuga).</li>
-                <li><strong>Euro ei suurendanud riskijagamist:</strong> Sissetuleku ja tarbimise riskijagamine ei näidanud pärast euro kasutuselevõttu selget ega järjepidevat kasvu (vanade EL riikide rühmas näitajad kohati isegi langesid).</li>
-                <li><strong>Välisvarade mõju ebaselge:</strong> Suuremate välisvarade (aktsiad, võlakirjad, FDI) ja parema riskijagamise vahel ei leitud selget seost; ühtlustunud võlakirjaintressid ei paku euroalas märkimisväärset riskijagamist.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Sissetuleku ja tarbimise riskijagamine EL-is ja euroalal on piiratud (tarbimist silutakse rohkem kui tulu), <strong>euro tulek ei suurendanud riskijagamist</strong> ning piiratud riskijagamise täpsed põhjused jäävad suuresti ebaselgeks.
-          </div>
+          </details>
         </article>
 
         <!-- 4. MEESE & ROGOFF (1983) -->
@@ -951,41 +1030,45 @@
           <div class="paper-head">
             <div>
               <h2 class="paper-title">4. Meese &amp; Rogoff (1983)</h2>
-              <p class="paper-citation"><em>Empirical exchange rate models of the seventies: do they fit out of sample?</em> · Journal of International Economics, vol. 14, nos. 1–2, pp. 3–24</p>
+              <p class="paper-citation"><em>Empirical exchange rate models of the seventies: do they fit out of sample?</em> · Journal of International Economics, 14(1–2), 3–24</p>
             </div>
             <span class="topic-tag">Vahetuskursid</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>Pärast Bretton Woodsi fikseeritud kursside süsteemi lagunemist (1971–1973) hakkasid peamised valuutad vabalt ujuma ja järsult kõikuma. Autorid küsivad: kui hästi ennustavad 1970ndate majandusteooriatel põhinevad vahetuskursi mudelid tulevast kurssi <strong>valimiväliselt (<em>out-of-sample</em>)</strong>, kui panna nad võistlema kõige lihtsama "teadmatuse" mudeliga — <strong>juhusliku ekslemisega (<em>random walk</em>)</strong>?</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Teooriatele antakse parim võimalik eelis:</strong> Struktuursete mudelite prognoosid arvutatakse kasutades tulevaste selgitavate muutujate <strong>tegelikke realiseerunud (<em>ex-post</em>) väärtusi</strong> — infot, mida päriselu prognoosijal tegelikult poleks!</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Kui hästi ennustavad 1970ndate struktuursed ja aegridade vahetuskursimudelid tulevast kurssi valimiväliselt (<em>out-of-sample</em>) võrreldes juhusliku ekslemisega (<em>random walk</em>)?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Valim:</strong> Kuised andmed <strong>märts 1973 – juuni 1981</strong> (rulluv prognoosiperiood nov 1976 – juuni 1981). Valuutad: <strong>USD/GBP, USD/DEM, USD/JPY ja kaubandusega kaalutud dollar</strong>.</li>
-                <li><strong>3 struktuurset mudelit</strong> (USA vs välisriigi vahed: rahapakkumine <code>m</code>, tulu <code>y</code>, lühiajaline intress <code>rs</code>, oodatav inflatsioon <code>πᵉ</code>, kumuleeritud kaubandusbilanss):
-                  <strong>Frenkel-Bilson</strong> (paindlikud hinnad), <strong>Dornbusch-Frankel</strong> (jäigad hinnad) ja <strong>Hooper-Morton</strong> (jäigad hinnad + kaubandusbilanss).</li>
-                <li><strong>Aegridade mudelid ja võrdlusalused:</strong> Ühemuutujaline autoregressioon (AR), vektor-autoregressioon (VAR), forvardkurss ja <strong>random walk</strong> (homne kurss = tänane kurss).</li>
-                <li><strong>Hindamine:</strong> Rulluvad hinnangud (<em>rolling estimations</em>) <strong>1, 3, 6 ja 12 kuu</strong> horisondil; täpsust võrreldakse näitajatega <code>ME</code> (keskmine viga), <code>MAE</code> (keskmine absoluutviga) ja <code>RMSE</code> (ruutkeskmine viga).</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>Kuised andmed 1973–1981 (USD vs GBP, DEM, JPY ja kaubandusega kaalutud USD); rulluvad 1–12 kuu prognoosid (RMSE), andes struktuursetele mudelitele isegi tegelikud tuleviku (<em>ex-post</em>) sisendid.</p>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Ükski mudel ei löö random walk’i:</strong> Ükski struktuurne ega aegridade mudel (ega ka forvardkurss) ei saavutanud ühelgi horisondil (1–12 kuud) madalamat <strong>RMSE</strong>-d kui <em>random walk</em> — isegi siis, kui struktuursetele mudelitele anti ette tegelikud tulevikuandmed.</li>
-                <li><strong>Süstemaatilist nihet pole:</strong> Keskmised prognoosivead (<code>ME</code>) on väikesed ja mõlema märgiga — mudelid ei üle- ega alahinda kurssi süstemaatiliselt.</li>
-                <li><strong>Tulemus on väga püsiv:</strong> Tulemused ei paranenud oluliselt ka siis, kui rahapakkumise asemel kasutati hinnatasemeid (PPP), hinnati mudeleid esimestes diferentsides või kombineeriti eri mudelite prognoose.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Mitte ükski mudel ei ennusta 1–12 kuu vahetuskurssi paremini kui <strong>random walk</strong> — parim prognoos on lihtsalt tänane kurss.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Esmapilgul jah, loogiliselt mitte.</strong> Šokeeriv, et isegi tulevikuandmetega ei lööda <em>random walk</em>’i, kuid efektiivsete turgude loogika järgi liigutaksid investorite tehingud ennustatava kursi juba täna paika.</p>
             </div>
           </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Parim valimiväline lühiajaline (1–12 kuu) vahetuskursi prognoos on <strong>random walk</strong> (tänane kurss). See pole tegelikult üllatav: kui kurssi oleks 1–12 kuud ette kerge ennustada, saaks sellega kohe raha teenida ja turutehingud liigutaksid kursi juba täna paika. See 1983. aasta põhitulemus pole tänaseni sisuliselt ümber lükatud.
-          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <ul>
+                  <li><strong>3 struktuurset mudelit:</strong> Frenkel-Bilson (paindlikud hinnad), Dornbusch-Frankel (jäigad hinnad), Hooper-Morton (jäigad hinnad + kaubandusbilanss).</li>
+                  <li><strong>Võrdlusalused:</strong> AR, VAR, forvardkurss ja <em>random walk</em> (<code>Sₜ₊ₖ = Sₜ + ε</code>).</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>Tulemuse püsivus:</strong> Keskmised vead (<code>ME</code>) on väikesed ja mõlema märgiga; ei aita ka PPP muutujad, esimesed diferentsid ega prognooside kombineerimine.</li>
+                  <li><strong>Tänapäev:</strong> 1983. aasta põhitulemus peab lühikestel horisontidel sisuliselt siiani paika.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
         <!-- 5. FILIPOZZI & STAEHR (2013) -->
@@ -993,49 +1076,45 @@
           <div class="paper-head">
             <div>
               <h2 class="paper-title">5. Filipozzi &amp; Staehr (2013)</h2>
-              <p class="paper-citation"><em>Covered interest parity and the global financial crisis in four Central and Eastern European countries</em> · Eastern European Economics, vol. 51, no. 1, pp. 21–35</p>
+              <p class="paper-citation"><em>Covered interest parity and the global financial crisis in four Central and Eastern European countries</em> · Eastern European Economics, 51(1), 21–35</p>
             </div>
             <span class="topic-tag">Intressipariteet (CIP)</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>Kui hästi kehtib <strong>kaetud intressipariteet (CIP)</strong> neljas ujuva vahetuskursiga Kesk- ja Ida-Euroopa (KIE) riigis enne, ajal ja pärast 2008. aasta globaalset finantskriisi?</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Miks see loeb:</strong> CIP on efektiivsete turgude hüpoteesi (<strong>EMH</strong>) klassikaline test, sest teoorias peaks peaaegu riskivaba arbitraaž tagama võrduse <code>forvardpreemia = intressierinevus</code>. Praktikas sõltuvad CIP toimimisest eksportijad ja importijad, kes maandavad forvarditega valuutariski. Kriisiajal võivad aga likviidsuspuudus, vastaspoole risk ja infohäired arbitraaži halvata.</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Kas kaetud intressipariteet (CIP) kehtis neljas ujuva kursiga KIE riigis enne, ajal ja pärast 2008. aasta globaalset finantskriisi?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Valim:</strong> 4 ujuva kursiga KIE riiki — <strong>Tšehhi (CZ), Ungari (HU), Poola (PL) ja Rumeenia (RO)</strong>; kuised Bloombergi andmed <strong>2004–2011</strong> (euro suhtes, 3-kuulised pankadevahelised intressid vs 3-kuu Euribor).</li>
-                <li><strong>CIP kõrvalekalle:</strong> <code>DEV = 3-kuu forvardpreemia − intressierinevus</code>. Kui <code>DEV &lt; 0</code>, on kodumaises varas kõrgem tootlus (kodumaine riski-/likviidsuspreemia); kui <code>DEV &gt; 0</code>, siis välismaine riskipreemia.</li>
-                <li><strong>Globaalse ja kohaliku riski eraldamine:</strong> <code>VIX</code> mõõdab globaalset riski (S&amp;P500 oodatav volatiilsus) ja <code>CDS</code> (5-a riigivõlakirja CDS-spread) kohalikku riski. Kuna need korreleeruvad, eraldatakse igale riigile puhas riigispetsiifiline komponent <code>CDSU</code> regressioonist <code>CDS = c + b·VIX + CDSU</code>.</li>
-              </ul>
-              <div class="formula">
-                DEV = Constant + α·VIX' + β·CDSU' + γ·SPREAD' + ε   (OLS, Newey-West standardvead)
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>Tšehhi, Ungari, Poola ja Rumeenia kuised andmed 2004–2011; 3-kuu CIP kõrvalekalle (<code>DEV</code>) euro suhtes ja OLS regressioonid (Newey-West) globaalse riski (<code>VIX</code>) ja kohaliku riskiga (<code>CDSU</code>).</p>
+            </div>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Rumeenias ei kehti CIP kunagi; Tšehhis, Ungaris ja Poolas kehtis enne kriisi, kuid katkes kriisi ajal ja järel. Ungarit ja Poolat mõjutavad nii globaalne kui kohalik risk, Tšehhi toimib pigem turvasadamana.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Osaliselt jah.</strong> CIP peaks teoorias olema peaaegu riskivaba arbitraaž, mis kehtib alati, kuid kriisis lõhuvad likviidsuspuudus ja vastaspoole risk ka selle; üllatav on ka Tšehhi krooni „turvasadama” roll.</p>
+            </div>
+          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <div class="formula" style="margin-top:0;">DEV = 3k forvardpreemia − intressierinevus<br>DEV = Constant + α·VIX' + β·CDSU' + γ·SPREAD' + ε</div>
+                <ul>
+                  <li><strong>Riskide eraldamine:</strong> <code>CDSU</code> on riigispetsiifiline 5-a CDS risk, millest on globaalne <code>VIX</code> välja puhastatud.</li>
+                </ul>
               </div>
-              <ul>
-                <li>Selgitavatest muutujatest on keskmised maha lahutatud, et <code>Constant</code> näitaks riigi ajas püsivat keskmist riski-/likviidsuspreemiat.</li>
-              </ul>
+              <div>
+                <ul>
+                  <li><strong>Tabel 2:</strong> Rumeenias püsiv hiiglaslik preemia (<code>-1,188***</code>); HU ja PL <code>VIX</code> ja <code>CDSU</code> mõlemad olulised negatiivsed (<code>R² = 0,43–0,50</code>); CZ <code>VIX</code> kergelt positiivne (<code>+0,009*</code>) ja konstant ebaoluline.</li>
+                  <li><strong>Keskpangad:</strong> HU ja PL tegid kriisis valuutaswap&#8209;pakette; CZ ei sekkunud; RO&#8209;d aitas Viini initsiatiiv.</li>
+                </ul>
+              </div>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Suured erinevused riigiti (enne vs pärast kriisi):</strong>
-                  <strong>Rumeenias</strong> ei kehtinud CIP kunagi (forvardturg ei toiminud efektiivselt; hiiglaslik püsiv kodumaine riskipreemia <code>Constant = -1,188***</code>, kuid ei VIX ega CDSU ole olulised).
-                  <strong>Tšehhis, Ungaris ja Poolas</strong> kehtis CIP enne 2008. a kriisi hästi, kuid katkes kriisi ajal ja püsis häirituna ka pärast seda.</li>
-                <li><strong>Keskpankade sekkumine:</strong> Kriisis sekkusid Ungari (5 paketti valuutavahetustehinguid) ja Poola (<em>Confidence Pact</em>, iganädalased swapid); Tšehhi ei sekkunud; Rumeeniat toetas Viini initsiatiiv.</li>
-                <li><strong>Riskitegurite mõju (Tabel 2):</strong>
-                  <strong>Ungaris ja Poolas</strong> suurendavad kodumaist riskipreemiat nii globaalne risk (<code>VIX</code> negatiivne ja oluline) kui ka kohalik risk (<code>CDSU</code> negatiivne ja oluline; <code>R² = 0,43–0,50</code>).
-                  <strong>Tšehhis</strong> mõjub negatiivselt vaid kohalik risk (<code>CDSU</code>), samas kui globaalse riski (<code>VIX</code>) koefitsient on kergelt positiivne (<code>+0,009*</code> — viitab Tšehhi krooni suhtelisele "turvasadama" rollile piirkonnas) ning püsiv konstant (<code>-0,042</code>) pole oluline.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Rumeenias ei kehti CIP üldse; Tšehhis, Ungaris ja Poolas kehtis CIP enne globaalset finantskriisi, kuid katkes kriisi ajal ja järel. Ungarit ja Poolat mõjutavad nii globaalne (VIX) kui kohalik risk (CDSU), Tšehhit aga globaalne risk samamoodi ei taba.
-          </div>
+          </details>
         </article>
 
         <!-- 6. BEGG (1998) -->
@@ -1043,43 +1122,45 @@
           <div class="paper-head">
             <div>
               <h2 class="paper-title">6. Begg (1998)</h2>
-              <p class="paper-citation"><em>Pegging out: lessons from the Czech exchange rate crisis</em> · Journal of Comparative Economics, vol. 26, pp. 669–690</p>
+              <p class="paper-citation"><em>Pegging out: lessons from the Czech exchange rate crisis</em> · Journal of Comparative Economics, 26, 669–690</p>
             </div>
             <span class="topic-tag">Valuutakriis</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p>1990ndate algul oli Tšehhi KIE "eeskujuriik" (<em>poster boy</em>): kiire erastamine, korras riigieelarve, kiire kasv ja stabiilne fikseeritud vahetuskurss (1991: USD ±0,5%; 1993: 65% DEM / 35% USD korv ±0,5%; veebr 1996: koridori laiendati ±7,5%). Ometi tabas Tšehhi krooni <strong>mais 1997 spekulatiivne rünnak</strong> ja 26.–27. mail loobuti fikseeritud kursist juhitava ujuva kursi kasuks (referents DEM). Miks kriis tekkis?</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Kriisi kulg (mai 1997):</strong> 15. mail kukkus kroon järsult koridori alumisse äärde; keskpank kaitses kurssi steriliseerimata sekkumistega (reservid vähenesid, intressid hüppasid üles, Lombard-laen suleti), kuid poliitilise eelarvekärpe tahte puudumisel tuli 26. mai õhtul kursist loobuda.</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Miks tabas „eeskujuriiki” Tšehhit mais 1997 valuutakriis ja miks tuli fikseeritud kursist loobuda — kas süüdi olid halvad fundamentaalid (1. põlvkond) või isetäituvad ootused (2. põlvkond)?</p>
             </div>
-            <div>
-              <h3 class="subhead">Teooriad ja konkureerivad diagnoosid</h3>
-              <ul>
-                <li><strong>Kolm kriisimehhanismi:</strong> 1) <em>1. põlvkond (Krugman 1979)</em> — jätkusuutmatu poliitika kurnab reservid; 2) <em>2. põlvkond (Obstfeld 1995/1996)</em> — mitu tasakaalu ja isetäituvad ootused; 3) <em>Nakkus (contagion)</em> — fundamentaalne ülekandumine või ootuste koordineerimise signaal (<em>sunspot</em>).</li>
-                <li><strong>Konkureerivad põhjused Tšehhis (4.1–4.6):</strong>
-                  ~10% inflatsioon tõi kaasa reaalse vahetuskursi (<code>REER</code>) kallinemise;
-                  <strong>jooksevkonto puudujääk paisus</strong> kiiresti (<code>+2,2%</code> 1993 → <code>-0,2%</code> 1994 → <code>-2,9%</code> 1995 → <code>-8,2%</code> SKP-st 1996);
-                  erastamise ja FDI aeglustumisel hakkasid reservid 1996–1997 kahanema;
-                  rahapoliitika karmistamine tõi sisse lisakapitali ning nõrk ettevõtete juhtimine ja palgakasv süvendasid tarbimis- ja impordibuumi.</li>
-                <li><strong>Varasem väljumine (4.6):</strong> Sujuvalt saab fikseeritud kursist väljuda vaid enne, kui turud seda ootavad; ülekuumenevas majanduses 1996 oleks ujuv kurss ilmselt veelgi kallinenud.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>Tšehhi 1991–1997 makronäitajate (<code>REER</code>, <code>CA</code>, reservid, eelarve, intressid) juhtumiuuring võrrelduna 1. ja 2. põlvkonna valuutakriiside ning nakkuse (<em>contagion</em>) teooriatega.</p>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused ja "kui kõva maandumine?"</h3>
-              <ul>
-                <li><strong>Ei sobi puhtasse 1. põlvkonna mudelisse:</strong> Tšehhi riigieelarve oli enne kriisi sisuliselt korras (puudus klassikaline Krugmani fiskaaldefitsiit) ning reservide langus polnud nii dramaatiline kui tavamudelis.</li>
-                <li><strong>Üllatavalt kiire taastumine:</strong> Kohe pärast ujuvale kursile minekut kroon odavnes ja reservide väljavool peatus. <strong>Juba paari kuu pärast</strong> (juuli–august 1997) olid reaalintressid, reaalne vahetuskurss (<code>REER</code>) ja välisvaluutareservid peaaegu kriisieelsel tasemel tagasi — negatiivsed mõjud jäid väikeseks.</li>
-                <li><strong>Miks just mai 1997?</strong> Fundamentaalides oli küll nõrkusi ja tuleviku jätkusuutlikkus oli küsitav, kuid järsk pööre ja kiire taastumine viitavad tugevale <strong>isetäituvate ootuste</strong> komponendile.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Kuigi Tšehhil oli nõrkusi (<code>CA</code> defitsiit <code>-8,2%</code>, reaalne kallinemine), oli eelarve korras ja näitajad taastusid paari kuuga → Begg kaldub <strong>2. põlvkonna (isetäituva) kriisi</strong> suunas.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Jah, üllatav.</strong> Tšehhi oli korras riigieelarvega KIE „eeskujuriik” ja pärast kriisi taastusid reservid ning kurss mõne kuuga — see näitab, et fikseeritud kursi hoidmiseks ei pruugi piisata lihtsalt tasakaalus eelarvest.</p>
             </div>
           </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            Begg kaldub Tšehhi 1997. aasta kriisi tõlgendamisel <strong>2. põlvkonna (isetäituvate ootuste) kriisi</strong> suunas, ehkki fundamentaalides oli nõrkusi (eriti -8,2% jooksevkonto defitsiit ja aeglustunud reformid). Peamine õppetund: isetäituvate kriiside vältimiseks peavad fikseeritud kursiga riigi fundamentaalnäitajad (sh riigieelarve) olema <strong>väga tugevad</strong> (vrd Eesti valuutakomitee).
-          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <ul>
+                  <li><strong>Kriis mais 1997:</strong> 15. mail kukkus kroon koridori serva; keskpank kaitses kurssi reservide ja kõrgete intressidega (sulges Lombard-laenu), kuid 26.–27. mail mindi üle juhitavale ujuvale kursile (referents DEM).</li>
+                  <li><strong>Nõrkused:</strong> Inflatsioon ~10% → <code>REER ↑</code>; <code>CA/SKP</code> kukkus <code>+2,2%</code> (1993) → <code>-8,2%</code> (1996); erastamise/FDI aeglustumine ja kiire palgakasv.</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>Kiire taastumine:</strong> Juuliks–augustiks 1997 olid reaalintressid, <code>REER</code> ja reservid peaaegu kriisieelsel tasemel tagasi.</li>
+                  <li><strong>Õppetund:</strong> Isetäituvate kriiside vältimiseks peavad fundamentaalid (sh eelarve) olema <strong>väga tugevad</strong> (vrd Eesti valuutakomitee).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
         <!-- 7. DEGLER & STAEHR (2021) -->
@@ -1087,41 +1168,45 @@
           <div class="paper-head">
             <div>
               <h2 class="paper-title">7. Degler &amp; Staehr (2021)</h2>
-              <p class="paper-citation"><em>Price and income convergence and the dynamic Penn effect in Central and Eastern Europe</em> · Economic Change and Restructuring, vol. 54, no. 3, pp. 621–635</p>
+              <p class="paper-citation"><em>Price and income convergence and the dynamic Penn effect in Central and Eastern Europe</em> · Economic Change and Restructuring, 54(3), 621–635</p>
             </div>
             <span class="topic-tag">Hinnakonvergents</span>
           </div>
-          <div class="paper-body">
-            <div>
-              <h3 class="subhead">Uurimisküsimus ja taust</h3>
-              <p><em>Staatiline Penni efekt</em> tähendab, et rikkamates riikides on kõrgem hinnatase; <strong>dünaamiline Penni efekt</strong> tähendab, et ühe riigi sissetulek ja ühises valuutas hinnatase liiguvad <strong>ajas koos</strong> (tulude konvergents toob kaasa reaalse kallinemise — kas nominaalkursi tugevnemise või kõrgema inflatsiooni kaudu).</p>
-              <ul style="margin-top:10px;">
-                <li><strong>Miks oluline:</strong> Kõrgem inflatsioon võib moonutada hinnasignaale, mõjutada konkurentsivõimet ja muuta raskeks <strong>Maastrichti kriteeriumide</strong> (stabiilne kurss + madal inflatsioon) täitmise euroalaga liitumisel.</li>
-                <li><strong>Teoreetilised selgitused:</strong> Puudub üks otsene mudel, kuid kaudsed mehhanismid on Balassa-Samuelsoni efekt (tootlikkuse kasv), kapitali süvenemine (Bhagwati), <em>pricing to market</em>, kvaliteedi tõus, maksude kasv (Wagneri seadus) ja hindade liberaliseerimine.</li>
-              </ul>
+          <div class="brief-grid">
+            <div class="brief-item">
+              <h3 class="subhead">Põhiküsimus</h3>
+              <p>Kas 11 KIE EL&#8209;i riigis kehtib dünaamiline Penni efekt (sissetuleku kasv tõstab ajas hinnataset) ning kui kiiresti hinnad kohanevad?</p>
             </div>
-            <div>
-              <h3 class="subhead">Andmed ja meetod</h3>
-              <ul>
-                <li><strong>Valim:</strong> <strong>11 KIE EL liikmesriiki</strong> (BG, CZ, EE, HR, LV, LT, HU, PL, RO, SI, SK), Eurostati aastased andmed <strong>1995–2018</strong> (võrdlusbaas <strong>EU15 = 100</strong>).</li>
-                <li><strong>Muutujad:</strong> <code>LY</code> = log suhtelisest SKP-st elaniku kohta (ostujõuga korrigeeritud); <code>LPY</code> = log suhtelisest SKP hinnatasemest ühises valuutas (<code>ΔLPY &gt; 0</code> = reaalne kallinemine). Lisakontrollmuutujad: fikseeritud kursi dummy (<code>FIXED</code>), kaubandusavatus (<code>OPENNESS</code>) ja valitsuskulude osakaal (<code>GOVSIZE</code>).</li>
-                <li><strong>Pooled Mean Group (PMG, Pesaran et al. 1999):</strong> Maksimaalse tõepära ARDL-veakorrektsioonimudel (<code>LPY</code> ja <code>LY</code> on ühikjuurega <code>I(1)</code>, muutused <code>I(0)</code>). Eeldab <strong>ühist pikaajalist seost</strong> kõigile riikidele (v.a fikseeritud efektid), kuid lubab <strong>riigispetsiifilist lühiajalist kohanemiskiirust</strong> (<code>EC(-1)</code>). Tugevuskontroll ka DOLS-iga.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Metodoloogia</h3>
+              <p>11 KIE EL riiki võrreldes EU15&#8209;ga (Eurostat, 1995–2018); Pooled Mean Group (PMG) paneelmudel — ühine pikaajaline seos, aga riigispetsiifiline lühiajaline kohanemiskiirus.</p>
             </div>
-            <div class="paper-col-full">
-              <h3 class="subhead">Peamised tulemused</h3>
-              <ul>
-                <li><strong>Tugev dünaamiline Penni efekt:</strong> Pikaajaline hinnataseme elastsus sissetuleku suhtes on <strong>veidi alla 0,5</strong> (baasmudelis <code>0,436***</code>; trendiga <code>0,502***</code>) — 10% suhtelise sissetuleku kasvuga kaasneb pikas plaanis ~4,4–5% suhtelise hinnataseme tõus.</li>
-                <li><strong>Aeglane keskmine kohanemine:</strong> Keskmine veakorrektsioonikoefitsient on <code>Av[EC(-1)] = -0,311***</code> — igal aastal sulgub keskmiselt ~30% kõrvalekaldest (poolestusaeg ~2 aastat), mis võimaldab pikemaajalisi kõrvalekaldeid pikaajalisest seosest.</li>
-                <li><strong>Suured erinevused riigiti:</strong> Kiire kohanemine esineb nt Rumeenias (<code>-0,57</code>), Leedus (<code>-0,47</code>), Eestis (<code>-0,38</code>) ja Bulgaarias (<code>-0,36</code>); kõrgema algtasemega riikides (Tšehhi <code>-0,12</code>, Slovakkia <code>-0,07</code>, Sloveenia <code>-0,22</code>, Poola) on kohanemine aeglasem või ebatäpselt hinnatud.</li>
-                <li><strong>Stabiilsed tulemused:</strong> Finantskriisi aastate (2008–2010) väljajätmine, riigivalimi muutmine või lisamuutujate (<code>FIXED</code>, <code>OPENNESS</code>, <code>GOVSIZE</code>) lisamine muudab tulemusi väga vähe.</li>
-              </ul>
+            <div class="brief-item">
+              <h3 class="subhead">Põhisõnum</h3>
+              <p>Dünaamiline Penni efekt kehtib selgelt: pikaajaline elastsus on <strong>~0,44–0,50</strong>, kuid kohanemine on aeglane (~30% kõrvalekaldest aastas) ja riigiti väga erinev.</p>
+            </div>
+            <div class="brief-item brief-item--surprise">
+              <h3 class="subhead">Kas on üllatav?</h3>
+              <p><strong>Ei ole üllatav.</strong> Tulemus kinnitab Balassa-Samuelsoni ja Penni efekti teooriat (järele jõudvates riikides hinnad kallinevad); üllatavam on pigem kohanemise aeglus ja suured riikidevahelised erinevused.</p>
             </div>
           </div>
-          <div class="takeaway">
-            <span class="takeaway-label">Põhijäreldus eksamiks</span>
-            KIE riikides kehtib selge <strong>dünaamiline Penni efekt</strong> (elastsus ~0,44–0,50), kuid hinnataseme kohanemine on aeglane (~30% aastas) ja riigiti väga erinev. Seetõttu on kiiresti järele jõudvatel riikidel (vrd EKP 2010 aruanne Eesti kohta) keeruline hoida inflatsiooni ja nominaalkurssi korraga püsivalt madalal.
-          </div>
+          <details class="more-details">
+            <summary>Detailsemad märkmed ja numbrid</summary>
+            <div class="more-details-body paper-body">
+              <div>
+                <ul>
+                  <li><strong>Hinnangud (Tabel 1):</strong> Pikaajaline elastsus <code>LY</code> suhtes baasmudelis <code>0,436***</code> (trendiga <code>0,502***</code>); keskmine veakorrektsioon <code>Av[EC(-1)] = -0,311***</code> (poolestusaeg ~2 aastat).</li>
+                  <li><strong>Riikide erinevused:</strong> Kiire kohanemine RO (<code>-0,57</code>), LT (<code>-0,47</code>), EE (<code>-0,38</code>); aeglane või ebatäpne CZ (<code>-0,12</code>), SK (<code>-0,07</code>), SI (<code>-0,22</code>), PL.</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>Tugevuskontroll:</strong> Tulemused püsivad stabiilsena ka DOLS&#8209;iga, 2008–2010 kriisiaastate väljajätmisel ning lisamuutujatega (<code>FIXED</code>, <code>OPENNESS</code>, <code>GOVSIZE</code>).</li>
+                  <li><strong>Poliitiline mõju:</strong> Kiire kasv raskendab euroala Maastrichti inflatsiooni- ja vahetuskursikriteeriumide täitmist (vrd EKP 2010 aruanne Eesti kohta).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </article>
 
       </section>
@@ -1431,7 +1516,7 @@
       let visibleCount = 0;
       document.querySelectorAll('.paper').forEach(el => {
         const matchesPaper = activePaper === 'all' || el.dataset.paper === activePaper;
-        const matchesQuery = !query || el.innerText.toLowerCase().includes(query);
+        const matchesQuery = !query || el.textContent.toLowerCase().includes(query);
         const show = matchesPaper && matchesQuery;
         el.classList.toggle('hidden', !show);
         if (show) visibleCount++;
