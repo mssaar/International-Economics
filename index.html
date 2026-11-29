@@ -3,672 +3,1320 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rahvusvaheline Majandusteadus — Vaheeksami Spikker & Õppekeskkond</title>
+  <title>Empiirilised artiklid — Rahvusvaheline majandusteadus</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-alt: #0f172a;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-bg: rgba(56, 189, 248, 0.14);
-      --success: #22c55e;
-      --danger: #ef4444;
-      --code-bg: #090d16;
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-subtle: #182338;
+      --border: #25334d;
+      --border-strong: #344768;
+      --text: #eef3fa;
+      --text-secondary: #b7c5db;
+      --muted: #8a9bb8;
+      --accent: #58b8f8;
+      --accent-soft: rgba(88, 184, 248, 0.12);
+      --accent-border: rgba(88, 184, 248, 0.32);
+      --accent-ink: #081526;
+      --takeaway-bg: rgba(88, 184, 248, 0.08);
+      --code-bg: #0a0f1b;
+      --shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.7);
+      --focus-ring: 0 0 0 3px rgba(88, 184, 248, 0.35);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      color-scheme: dark;
     }
+
     body.light {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --card-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-bg: rgba(2, 132, 199, 0.1);
-      --success: #16a34a;
-      --danger: #dc2626;
-      --code-bg: #f1f5f9;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f8;
+      --border: #dde3ec;
+      --border-strong: #c2ccd9;
+      --text: #101828;
+      --text-secondary: #344054;
+      --muted: #55637a;
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.08);
+      --accent-border: rgba(3, 105, 161, 0.28);
+      --accent-ink: #ffffff;
+      --takeaway-bg: #f0f7fc;
+      --code-bg: #eef2f6;
+      --shadow: 0 10px 26px -20px rgba(16, 24, 40, 0.18);
+      --focus-ring: 0 0 0 3px rgba(3, 105, 161, 0.25);
+      color-scheme: light;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
-      transition: background 0.2s, color 0.2s;
+      line-height: 1.65;
+      padding: 28px 20px 64px;
+      transition: background 0.18s ease, color 0.18s ease;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .header {
-      background: var(--card);
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid var(--bg); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px 24px;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group {
+      max-width: 62ch;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 2.6vw, 2rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    button.btn-subtle {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    button.btn-subtle:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    button.btn-subtle[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Controls (search + article pills) */
+    .controls {
+      margin-bottom: 28px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      caret-color: var(--accent);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      font-size: 0.81rem;
+      font-weight: 550;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 650;
+    }
+
+    /* Overview comparison table */
+    .overview-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .overview-head h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .overview-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-subtle);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .overview-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .overview-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .overview-row td:first-child {
+      font-weight: 650;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Article list */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .paper-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px 16px;
+      padding-bottom: 16px;
       margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .paper-title {
+      font-size: 1.24rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--text);
+      text-wrap: balance;
+    }
+
+    .paper-citation {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 72ch;
+    }
+
+    .paper-citation em {
+      color: var(--text-secondary);
+    }
+
+    .topic-tag {
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .paper-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 30px;
+    }
+
+    .paper-col-full {
+      grid-column: 1 / -1;
+    }
+
+    .subhead {
+      font-size: 0.8rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .paper p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      max-width: 70ch;
+    }
+
+    .paper ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .paper li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .paper li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.66em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.8;
+    }
+
+    .paper strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    code, .eq {
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin: 10px 0 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .takeaway {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--takeaway-bg);
+      border: 1px solid var(--accent-border);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .takeaway-label {
+      font-size: 0.77rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Hidden extra materials section */
+    .extra-wrap {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .extra-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h1 { font-size: 24px; font-weight: 800; }
-    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--card-alt);
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-    button:hover { border-color: var(--accent); }
-    button.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-alt);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-    .search-box:focus { outline: 2px solid var(--accent); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      gap: 12px;
       margin-bottom: 18px;
     }
-    .section-title { font-size: 19px; font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .box {
-      background: var(--card-alt);
+
+    .extra-bar h2 {
+      font-size: 1.15rem;
+      font-weight: 750;
+    }
+
+    .extra-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .extra-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
     }
-    .box h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
-    .box ul { list-style: none; }
-    .box li { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
-    .box li strong { color: var(--text); }
-    .formula-box {
-      background: var(--code-bg);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 13px;
-      color: var(--text);
-      margin: 8px 0 12px 0;
+
+    .extra-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--accent); font-weight: 700; background: var(--card-alt); }
-    code {
-      background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px 26px;
+    }
+
+    .extra-block h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--accent);
+      margin-bottom: 8px;
     }
-    .hidden { display: none !important; }
+
+    .extra-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .extra-block li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .extra-block li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .extra-block li strong {
+      color: var(--text);
+    }
+
+    /* Flashcards & Quiz inside hidden extra panel */
     .flashcard {
-      background: var(--card-alt);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      min-height: 220px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      min-height: 200px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 32px;
+      padding: 28px;
       text-align: center;
       cursor: pointer;
-      margin: 16px 0;
+      margin: 14px 0 18px;
       user-select: none;
+      transition: border-color 0.15s ease;
     }
-    .flashcard:hover { border-color: var(--accent); }
-    .fc-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 12px; font-weight: 700; }
-    .fc-content { font-size: 18px; font-weight: 600; max-width: 720px; }
+
+    .flashcard:hover {
+      border-color: var(--accent);
+    }
+
+    .fc-meta {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .fc-body {
+      font-size: 1.05rem;
+      font-weight: 600;
+      max-width: 60ch;
+      color: var(--text);
+    }
+
+    .quiz-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+    }
+
+    .quiz-q {
+      font-weight: 650;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
     .quiz-opt {
-      display: block;
+      display: flex;
       width: 100%;
       text-align: left;
-      margin-top: 8px;
-      padding: 10px 14px;
+      margin-top: 7px;
+      padding: 9px 13px;
+      font-weight: 500;
+      justify-content: flex-start;
     }
+
     .quiz-feedback {
       margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--accent-bg);
-      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--takeaway-bg);
+      border: 1px solid var(--accent-border);
+      font-size: 0.87rem;
+      color: var(--text);
     }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .page-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 740px) {
+      body { padding: 18px 14px 48px; }
+      .paper { padding: 20px 18px; }
+      .paper-body { grid-template-columns: 1fr; gap: 18px; }
+      .overview-block { padding: 16px; }
+    }
+
     @media print {
-      .toolbar, .btn-group { display: none !important; }
-      body { background: #fff; color: #000; padding: 0; }
-      .section-card, .box { border: 1px solid #ccc; page-break-inside: avoid; }
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      .header-actions, .controls, .page-footer, .extra-wrap.hidden { display: none !important; }
+      .paper, .overview-block, .extra-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .paper p, .paper li, .paper-citation { color: #222 !important; }
+      .subhead, .topic-tag, .takeaway-label, .overview-row td:first-child { color: #0369a1 !important; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <div>
-        <span class="badge">📚 RAHVUSVAHELINE MAJANDUSTEADUS</span>
-        <h1>Vaheeksami Interaktiivne Spikker & Õppekeskkond</h1>
-        <p class="subtitle">Lihtsad selgitused, põhivalemid, 7 empiirilist artiklit, harjutusülesanded, mälukaardid ja test.</p>
+    <header class="site-header">
+      <div class="title-group">
+        <h1>Empiirilised artiklid</h1>
+        <p class="subtitle">Rahvusvaheline majandusteadus (MEC5040) — 7 kohustusliku empiirilise teadusartikli kokkuvõtted.</p>
       </div>
-      <div class="btn-group">
-        <button id="mode-read" class="active" onclick="setMode('read')">📖 Konspekt</button>
-        <button id="mode-fc" onclick="setMode('fc')">🗂️ Mälukaardid (16)</button>
-        <button id="mode-quiz" onclick="setMode('quiz')">✅ Enesekontroll</button>
-        <button onclick="toggleTheme()" id="theme-btn">☀️ Hele vaade</button>
-        <button onclick="window.print()">🖨️ Prindi / PDF</button>
+      <div class="header-actions">
+        <button id="toggle-extra-btn" class="btn-subtle" type="button" aria-expanded="false" aria-controls="extra-materials" onclick="toggleExtras()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span id="toggle-extra-label">Näita muud materjali</span>
+        </button>
+        <button id="theme-btn" type="button" onclick="toggleTheme()">
+          <svg id="theme-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span id="theme-label">Hele vaade</span>
+        </button>
+        <button type="button" onclick="window.print()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>Prindi</span>
+        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- READ VIEW -->
-    <div id="view-read">
-      <div class="toolbar">
-        <input type="text" id="search" class="search-box" oninput="doSearch()" placeholder="🔍 Kiire otsing (nt Euler, Metzler, Balassa, CIP, UIP, Bussière, Demyanyk, Gräbner, Begg, Penn, VIX, random walk, MRT...)">
-        <div class="tabs">
-          <button class="tab-btn active" data-cat="all" onclick="filterCat('all')">Kõik teemad</button>
-          <button class="tab-btn" data-cat="cheat" onclick="filterCat('cheat')">⚡ 2-min Spikker</button>
-          <button class="tab-btn" data-cat="trade" onclick="filterCat('trade')">1. Kaubandusteooria</button>
-          <button class="tab-btn" data-cat="or1" onclick="filterCat('or1')">2. O&R Ptk 1 (Jooksevkonto)</button>
-          <button class="tab-btn" data-cat="or4" onclick="filterCat('or4')">3. O&R Ptk 4 (Balassa-Samuelson)</button>
-          <button class="tab-btn" data-cat="or5" onclick="filterCat('or5')">4. O&R Ptk 5 (Riskijagamine)</button>
-          <button class="tab-btn" data-cat="levi" onclick="filterCat('levi')">5. Levi Ptk 7 & 8 (PPP & CIP/UIP)</button>
-          <button class="tab-btn" data-cat="emp" onclick="filterCat('emp')">6. Empiirilised artiklid (7 tk)</button>
-          <button class="tab-btn" data-cat="ex" onclick="filterCat('ex')">7. Ülesannete spikker (1–6)</button>
+    <main>
+      <section class="controls" aria-label="Artiklite otsing ja filter">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="article-search" class="search-box" oninput="applyArticleFilters()" placeholder="Otsi 7 artikli seast (nt Nickell, random walk, VIX, PMG, Penn, Tšehhi, riskijagamine, KOF)..." aria-label="Otsi artiklite seast">
+          <button id="clear-search-btn" class="search-clear hidden" type="button" onclick="clearSearch()" aria-label="Tühjenda otsing">Tühjenda</button>
         </div>
-      </div>
+        <div class="filter-pills" role="tablist" aria-label="Vali artikkel">
+          <button class="pill active" type="button" data-paper="all" onclick="selectPaper('all')">Kõik 7 artiklit</button>
+          <button class="pill" type="button" data-paper="grabner" onclick="selectPaper('grabner')">Gräbner et al. (2021)</button>
+          <button class="pill" type="button" data-paper="bussiere" onclick="selectPaper('bussiere')">Bussière et al. (2006)</button>
+          <button class="pill" type="button" data-paper="demyanyk" onclick="selectPaper('demyanyk')">Demyanyk et al. (2008)</button>
+          <button class="pill" type="button" data-paper="meese" onclick="selectPaper('meese')">Meese &amp; Rogoff (1983)</button>
+          <button class="pill" type="button" data-paper="filipozzi" onclick="selectPaper('filipozzi')">Filipozzi &amp; Staehr (2013)</button>
+          <button class="pill" type="button" data-paper="begg" onclick="selectPaper('begg')">Begg (1998)</button>
+          <button class="pill" type="button" data-paper="degler" onclick="selectPaper('degler')">Degler &amp; Staehr (2021)</button>
+        </div>
+      </section>
 
-      <!-- 1. CHEAT SHEET -->
-      <div class="section-card topic-block" data-cat="cheat">
-        <div class="section-header">
-          <div class="section-title">⚡ 1. Eksamispikker 2 minutiga (Kõige tähtsamad seosed)</div>
-          <span class="badge">Kiirülevaade</span>
+      <!-- Quick comparison overview table (visible when showing all 7) -->
+      <section id="overview-section" class="overview-block" aria-label="7 artiklit ühe pilguga">
+        <div class="overview-head">
+          <h2>7 artiklit ühe pilguga</h2>
+          <span class="overview-note">Klõpsa real, et hüpata kokkuvõtteni</span>
         </div>
-        <div style="overflow-x:auto;">
+        <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Teema / Mudel</th>
-                <th>Põhivalem / Reegel</th>
-                <th>Majanduslik sisu ühe lausega</th>
+                <th>Artikkel</th>
+                <th>Põhiteema</th>
+                <th>Valim ja meetod</th>
+                <th>Peamine tulemus</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Suhteline eelis (Ricardo)</strong></td>
-                <td><code>MRT = |ΔGood 2 / ΔGood 1|</code></td>
-                <td>Spetsialiseeru kaubale, mille alternatiivkulu (MRT) on madalaim — isegi kui teine riik on kõiges parem.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-grabner')">
+                <td>Gräbner et al. (2021)</td>
+                <td>Majanduslik avatus</td>
+                <td>216 riiki (1965–2019); korrelatsioonid ja kasvuregressioonid (5-a FE, 1-a FD)</td>
+                <td>Avatuse mõõdikud korreleeruvad nõrgalt (eriti muutustes) ja kasvuseos on väga habras.</td>
               </tr>
-              <tr>
-                <td><strong>Heckscher-Ohlin</strong></td>
-                <td><code>Rikkalik tegur → Eksport</code></td>
-                <td>Riik ekspordib kaupa, mille tootmine kasutab intensiivselt riigis külluslikku (odavat) tootmistegurit.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-bussiere')">
+                <td>Bussière et al. (2006)</td>
+                <td>Jooksevkonto dünaamika</td>
+                <td>33 riiki (21 OECD + 12 KIE, 1980–2002); dünaamiline paneel (LSDV, IV, AB GMM)</td>
+                <td>O&amp;R mudelit ei saa ümber lükata; CA&#8209;l on tugev püsivus ja eelarve ülejääk parandab CA&#8209;d.</td>
               </tr>
-              <tr>
-                <td><strong>Jooksevkonto (CA)</strong></td>
-                <td><code>CA = S - I = B(t+1) - B(t)</code></td>
-                <td>Kui säästad rohkem kui investeerid (S &gt; I), laenad ülejäägi välismaale ja välisvarad kasvavad.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-demyanyk')">
+                <td>Demyanyk et al. (2008)</td>
+                <td>Riskijagamine euroalal</td>
+                <td>EL ja EMU (1995–1999 vs 2000–2006); rist- ja paneelregressioonid (GDP vs GNI ja C)</td>
+                <td>Riskijagamine on madal; tarbimist silutakse rohkem kui tulu; euro tulek seda ei suurendanud.</td>
               </tr>
-              <tr>
-                <td><strong>Euleri võrrand</strong></td>
-                <td><code>u'(C₁) = β(1+r)u'(C₂)</code></td>
-                <td>Tarbimise silumine: tänase ja homse tarbimise piirkasulikkuse suhe võrdub intressimääraga.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-meese')">
+                <td>Meese &amp; Rogoff (1983)</td>
+                <td>Vahetuskursi prognoos</td>
+                <td>USD vs GBP, DEM, JPY (1973–1981); valimiväline 1–12 kuu RMSE võrdlus</td>
+                <td>Ükski struktuurne ega aegridade mudel ei löö juhuslikku ekslemist (<em>random walk</em>).</td>
               </tr>
-              <tr>
-                <td><strong>Metzleri diagramm</strong></td>
-                <td><code>A₁↑ ⇒ CA₁↑ | A₂↑ ⇒ CA₁↓</code></td>
-                <td>Ajutine tulu kasv täna → säästad → CA paraneb. Oodatav buum tulevikus → investeerid ja laenad täna → CA puudujääk.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-filipozzi')">
+                <td>Filipozzi &amp; Staehr (2013)</td>
+                <td>CIP ja finantskriis KIE-s</td>
+                <td>CZ, HU, PL, RO (2004–2011); 3-kuu CIP kõrvalekalle ja OLS (VIX, CDSU)</td>
+                <td>RO-s CIP ei kehti kunagi; CZ/HU/PL kehtis enne 2008. a kriisi, kuid katkes kriisis.</td>
               </tr>
-              <tr>
-                <td><strong>Balassa-Samuelson</strong></td>
-                <td><code>A_T↑ ⇒ W↑ ⇒ P_N↑ ⇒ P↑</code></td>
-                <td>Eksportsektori tootlikkuse kasv tõstab palku igal pool → teenuste (juuksur) hind tõuseb → hinnatase kallineb.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-begg')">
+                <td>Begg (1998)</td>
+                <td>Tšehhi valuutakriis 1997</td>
+                <td>Tšehhi juhtumiuuring (1991–1997); 1. vs 2. põlvkonna kriisiteooriad</td>
+                <td>Kriis oli pigem 2. põlvkonna (isetäituvate ootuste) laadi; mõjud jäid lühikeseks.</td>
               </tr>
-              <tr>
-                <td><strong>O&R Ptk 5 (Risk)</strong></td>
-                <td><code>C₂(1) = C₂(2)</code> (Täiskindlustus)</td>
-                <td>Aktuaarselt õiglase hinna korral maandatakse riigiriskid täielikult; tarbimine sõltub vaid maailma toodangust.</td>
-              </tr>
-              <tr>
-                <td><strong>Levi: Suhteline PPP</strong></td>
-                <td><code>ΔS / S ≈ π - π*</code></td>
-                <td>Kõrgema inflatsiooniga riigi valuuta odavneb täpselt inflatsioonide vahe võrra.</td>
-              </tr>
-              <tr>
-                <td><strong>Levi: CIP & UIP</strong></td>
-                <td><code>r - r* ≈ (F - S)/S | (Sᵉ - S)/S</code></td>
-                <td>CIP maandab valuutariski forvardiga (kehtib alati). UIP põhineb ootustel ja eeldab riskineutraalsust.</td>
+              <tr class="overview-row" onclick="jumpToPaper('paper-degler')">
+                <td>Degler &amp; Staehr (2021)</td>
+                <td>Dünaamiline Penni efekt</td>
+                <td>11 KIE EL riiki vs EU15 (1995–2018); Pooled Mean Group (PMG) paneel</td>
+                <td>Pikaajaline elastsus ~0,44–0,50; kohanemine on aeglane (~30% aastas) ja riigiti erinev.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- 2. TRADE THEORY -->
-      <div class="section-card topic-block" data-cat="trade">
-        <div class="section-header">
-          <div class="section-title">🌍 2. Kaubandusteooria põhitõed (Rivera-Batiz et al. 2020)</div>
-          <span class="badge">Teooria</span>
-        </div>
-        <div class="grid-2">
-          <div class="box">
-            <h3>2.1. Klassikaline teooria: Smith vs Ricardo</h3>
-            <ul>
-              <li>• <strong>Merkantilism ("Trumpism"):</strong> Eksport on hea, import halb (eesmärk koguda kulda). Tänapäeva mõistes on see intertemporaalne kaubandus (CA ≠ 0), mitte ühe perioodi heaolu.</li>
-              <li>• <strong>Adam Smith (Absoluutne eelis):</strong> Kaubandus suurendab heaolu ühe perioodi sees (kus CA = 0). Inglismaa on efektiivsem riides, Portugal veinis.</li>
-              <li>• <strong>MRT (Alternatiivkulu):</strong> <code>MRT = ΔVein / ΔRiie</code> — mitmest veinist peab loobuma 1 lisariide tootmiseks.</li>
-              <li>• <strong>David Ricardo (Suhteline eelis):</strong> Isegi kui üks riik on <strong>kõigis toodetes absoluutselt parem</strong>, tekib kaubandusest võit seni, kuni <code>MRT_EN ≠ MRT_PT</code>. Riik ekspordib toodet, milles tal on <strong>madalaim alternatiivkulu (MRT)</strong>.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>2.2. Heckscher-Ohlin (H-O) ja 4 suurt teoreemi</h3>
-            <ul>
-              <li>• <strong>1) Heckscher-Ohlini teoreem:</strong> Riik ekspordib kaupa, mille tootmine kasutab intensiivselt riigis külluslikult leiduvat (ja odavat) tootmistegurit (nt tööjõud L vs kapital K).</li>
-              <li>• <strong>2) Stolper-Samuelsoni teoreem:</strong> Kauba suhtelise hinna tõus tõstab selle kauba tootmisel intensiivselt kasutatava teguri reaalset tasu ja langetab teise teguri tasu.</li>
-              <li>• <strong>3) Tegurihindade ühtlustumine (FPE):</strong> Vabakaubandus ühtlustab palgad ja kapitali tulumäärad riikide vahel.</li>
-              <li>• <strong>4) Rybczynski teoreem:</strong> Kui ühe tootmisteguri varu riigis kasvab, suureneb seda tegurit intensiivselt kasutava kauba tootmine ja teise kauba tootmine väheneb.</li>
-              <li>• <strong>Leontieffi paradoks:</strong> Kapitalirikas USA (1947) eksportis töömahukaid kaupu! <em>Lahendus:</em> USA-s oli kõrge inimkapital (haritud oskustööjõud).</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>2.3. Uus kaubandusteooria (Krugman)</h3>
-            <ul>
-              <li>• <strong>Tarbijad:</strong> Armastavad tootesortimenti / mitmekesisust (variety: VW, Peugeot, Fiat).</li>
-              <li>• <strong>Tootjad:</strong> Kasvav mastaabisääst (suured püsikulud FC + püsiv piirkulu MC) → monopolistlik konkurents (p &gt; MC).</li>
-              <li>• <strong>Tulemus:</strong> Pole mõtet igas riigis kõiki mudeleid toota (FC tuleks maksta topelt). Tekib <strong>sisesharuline kaubandus (intra-industry trade)</strong> — riigid ekspordivad ja impordivad sama tööstusharu erinevaid brände.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>2.4. "Uus uus" teooria (Melitz), GVC ja Stiglitz</h3>
-            <ul>
-              <li>• <strong>Ettevõtete heterogeensus:</strong> Firmad on erineva tootlikkusega. Kaubanduse avanemisel toimub <strong>loov hävitamine</strong>: madala tootlikkusega firmad lahkuvad turult, kõrge tootlikkusega firmad kasvavad ja ekspordivad → kogu majanduse tootlikkus tõuseb!</li>
-              <li>• <strong>Globaalsed väärtusahelad (GVC):</strong> ~70% maailmakaubandusest on vahesisendid ja teenused.</li>
-              <li>• <strong>Dünaamiline suhteline eelis (Stiglitz):</strong> Pikaajalist suhtelist eelist saab kujundada tööstuspoliitikaga, suunates ressursse suure kasvupotentsiaaliga harudesse.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <!-- 7 Detailed Article Summaries -->
+      <section class="articles-list" id="articles-list" aria-label="Artiklite üksikasjalikud kokkuvõtted">
 
-      <!-- 3. O&R CH 1 -->
-      <div class="section-card topic-block" data-cat="or1">
-        <div class="section-header">
-          <div class="section-title">⏳ 3. Intertemporaalne kaubandus ja jooksevkonto (O&R 1. ptk)</div>
-          <span class="badge">Makromudel</span>
-        </div>
-        <div class="grid-3">
-          <div class="box">
-            <h3>3.1. Jooksevkonto (CA) ja SKP vs RKP</h3>
-            <div class="formula-box">
-              GNP = GDP + r·Bₜ<br>
-              CAₜ = Bₜ₊₁ - Bₜ<br>
-              CAₜ = Sₜ - Iₜ = Yₜ + r·Bₜ - Cₜ - Gₜ - Iₜ
-            </div>
-            <ul>
-              <li>• <strong>Definitsioon I:</strong> Netovälisvarade muutus (Bₜ₊₁ - Bₜ).</li>
-              <li>• <strong>Definitsioon II:</strong> Rahvuslik säästmine miinus investeeringud (S - I).</li>
-              <li>• Kui <strong>CA &gt; 0</strong>: riik laenab välismaale. Kui <strong>CA &lt; 0</strong>: riik laenab välismaalt sisse.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>3.2. Tarbija probleem ja Euleri võrrand</h3>
-            <div class="formula-box">
-              C₁ + C₂/(1+r) = Y₁ + Y₂/(1+r)<br>
-              u'(C₁) = β(1+r)u'(C₂)
-            </div>
-            <ul>
-              <li>• <strong>Euleri intuitsioon:</strong> Tänase 1 ühiku tarbimisest loobumise kaotus u'(C₁) peab võrduma homse (1+r) ühiku diskonteeritud kasuga β(1+r)u'(C₂).</li>
-              <li>• Kui <strong>β(1+r) = 1</strong>, siis <strong>C₁ = C₂</strong> (täielik tarbimise silumine).</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>3.3. Autarkia rᴬ & Investeeringute eraldatus</h3>
-            <div class="formula-box">
-              1 + rᴬ = u'(Y₁) / [β·u'(Y₂)]<br>
-              Investeeringud: F'(K₂) = r
-            </div>
-            <ul>
-              <li>• Kui <strong>r &lt; rᴬ</strong> (maailmas laenamine odav): riik laenab ja tarbib täna rohkem (CA₁ &lt; 0).</li>
-              <li>• <strong>Eraldumise printsiip:</strong> Väikeses avatud majanduses otsustatakse investeeringud F'(K₂) = r täiesti lahus tarbimiseelistustest!</li>
-            </ul>
-          </div>
-        </div>
-        <div class="box" style="margin-top:16px;">
-          <h3>3.4. Intressimäära tõusu (r ↑) 3 efekti ja Metzleri diagramm (1.3.2–1.3.3)</h3>
-          <div class="grid-2">
+        <!-- 1. GRÄBNER ET AL. (2021) -->
+        <article id="paper-grabner" class="paper" data-paper="grabner">
+          <div class="paper-head">
             <div>
-              <p style="font-size:13.5px; margin-bottom:6px;"><strong>Kuidas intressimäära tõus (r ↑) mõjutab 1. perioodi säästmist (S₁)?</strong></p>
-              <ul>
-                <li>1. <strong>Asendusefekt (+):</strong> Tänane tarbimine muutub kallimaks → C₁ ↓ ja S₁ ↑.</li>
-                <li>2. <strong>Sissetulekuefekt (- laenuandjale):</strong> Kui riik on netolaenuandja (S₁ &gt; 0), teeb kõrgem intress rikkamaks → C₁ ↑ ja S₁ ↓.</li>
-                <li>3. <strong>Rikkusefekt (+):</strong> Tulevase tulu Y₂/(1+r) nüüdisväärtus langeb → C₁ ↓ ja S₁ ↑.</li>
-                <li>• <em>CEIS kasulikkuse korral:</em> kui intertemporaalse asenduse elastsus <strong>σ &gt; 1</strong>, domineerib asendusefekt.</li>
+              <h2 class="paper-title">1. Gräbner, Heimberger, Kapeller &amp; Springholz (2021)</h2>
+              <p class="paper-citation"><em>Understanding economic openness: a review of existing measures</em> · Review of World Economics, vol. 157, no. 2, pp. 87–120</p>
+            </div>
+            <span class="topic-tag">Majanduslik avatus</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>Rahvusvaheline majandusteadus uurib majanduslikku avatust (kui palju välismaised osapooled saavad või tegelikult osalevad kodumaises majanduses). Autorid küsivad kolm põhiküsimust: millised avatuse mõõdikud eksisteerivad, kas need korreleeruvad omavahel ning kas tulemused majanduskasvu regressioonides sõltuvad valitud mõõdikust?</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Reaalne vs finantsavatus:</strong> Kaupade ja teenuste kaubandus vs piiriülesed kapitalivood ja omand (tööjõu liikumist ja ideid artikkel ei kata).</li>
+                <li><strong>De jure vs de facto:</strong> Seadused ja piirangud (nt tariifid) vs tegelikud majandusmahud. Järeldused võivad olla täiesti erinevad (nt USA-s oli vähe kaubanduspiiranguid, kuid kaubanduse osakaal SKP-st suhteliselt väike). Lisaks on olemas <strong>hübriidindeksid</strong> (nt KOF), mis segavad mõõdikuid kokku.</li>
+                <li><strong>Bruto vs lisandväärtus:</strong> Kaubandus on brutomõõdik, SKP aga netomõõdik (lisandväärtus). Kui riik impordib auto, värvib sellele triibu peale ja ekspordib tagasi, on brutokaubandus suur, kuid tegelik lisandväärtus pisike.</li>
               </ul>
             </div>
             <div>
-              <p style="font-size:13.5px; margin-bottom:6px;"><strong>Metzleri diagrammi šokid (Tasakaal: S - I = I* - S*):</strong></p>
+              <h3 class="subhead">Andmed ja meetod</h3>
               <ul>
-                <li>• <strong>Ajutine tootlikkuse tõus 1. perioodil (A₁ ↑):</strong> Inimesed siluvad tarbimist ja säästavad suure osa lisatulust → <strong>CA₁ paraneb (ülejääk ↑)</strong> ning maailma intressimäär langeb (r ↓).</li>
-                <li>• <strong>Oodatav tootlikkuse tõus 2. perioodil (A₂ ↑):</strong> Tulevikus oodatakse rikkust → täna säästetakse vähem (S₁ ↓) ja investeeritakse rohkem (I₁ ↑) → <strong>CA₁ läheb puudujääki (↓)</strong> ja maailma intress tõuseb (r ↑).</li>
+                <li><strong>Andmebaas:</strong> 216 riiki perioodil <strong>1965–2019</strong> (katvus erineb näitajati); kirjeldavas analüüsis rühmitatakse riike ka majandusliku keerukuse järgi (Hidalgo &amp; Hausmann — madal, keskmine, kõrge).</li>
+                <li><strong>Korrelatsioonianalüüs:</strong> Testitakse mõõdikute omavahelist seost nii <strong>tasemetes</strong> kui ka <strong>esimestes diferentsides (<code>Δ</code>)</strong>, sest paljudel avatuse aegridadel on trend või ühikjuur.</li>
+                <li><strong>Kasvuregressioonid:</strong> Hinnatakse 1) 5-aasta keskmisi tasemeid riigi fikseeritud efektidega (<code>FE</code>) ning 2) aastaseid esimesi diferentse (<code>FD</code>, ilma <code>FE</code>-ta). Korraga pannakse mudelisse ainult üks avatuse mõõdik koos kontrollmuutujatega.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Üldtrend:</strong> Majanduslik avatus on ajas kasvanud (vähemalt kuni 2017. aastani), kuid erinevused riigigruppide ning reaalse ja finantsavatuse vahel on suured.</li>
+                <li><strong>Nõrk korrelatsioon mõõdikute vahel:</strong> Tasemetes on osaliselt korrelatsiooni, kuid <strong>kaubandus- ja finantsavatus korreleeruvad omavahel vähe</strong> (KOF korreleerub üksikmõõdikutega iseenesestmõistetavalt, sest sisaldab neid). <strong>Muutustes (<code>Δ</code>) on korrelatsioon eri mõõdikute vahel väga nõrk.</strong></li>
+                <li><strong>Kasvuregressioonid on äärmiselt tundlikud:</strong> Nii 5-aasta tasemetes kui ka aastastes muutustes sõltub tulemus täielikult valitud mõõdikust — esineb palju ebaloogilisi märke ja vähe statistiliselt olulisi seoseid.</li>
+                <li><strong>Ökonomeetrilised probleemid:</strong> Viiteaegade valik (<em>lag structure</em>), pöördkausaalsus (<em>reverse causality</em>) ja välja jäetud muutujate nihe (sh viitajaga sõltuva muutuja puudumine).</li>
               </ul>
             </div>
           </div>
-        </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Ühtegi universaalset avatuse mõõdikut ei ole — näitaja valik on teooriapõhine (<em>theory-laden</em>). Majandusliku avatuse ja majanduskasvu vahelise seose empiiriline näitamine on äärmiselt habras ning sõltub tugevalt sellest, millist mõõdikut kasutada.
+          </div>
+        </article>
+
+        <!-- 2. BUSSIÈRE ET AL. (2006) -->
+        <article id="paper-bussiere" class="paper" data-paper="bussiere">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">2. Bussière, Fratzscher &amp; Müller (2006)</h2>
+              <p class="paper-citation"><em>Current account dynamics in OECD countries and in the New EU Member States: an intertemporal approach</em> · Journal of Economic Integration, vol. 21, no. 3, pp. 593–618</p>
+            </div>
+            <span class="topic-tag">Jooksevkonto</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>Kas Obstfeld &amp; Rogoffi (1996, 1. ptk) intertemporaalne jooksevkonto mudel (tarbimise silumine üle aja: headel aegadel <code>CA ↑</code>, oodatavate paremate aegade korral <code>CA ↓</code>) seletab OECD riikide ja suurte defitsiitidega uute EL liikmesriikide jooksevkontosid?</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Lihtsam lähenemine:</strong> Paljud varasemad uuringud pidid keeruliselt prognoosima tulevikutoodangut; autorid väldivad seda lihtsama dünaamilise mudeliga.</li>
+                <li><strong>Kaks olulist laiendust O&amp;R mudelile:</strong> 1) <strong>tarbimisharjumuste püsivus (<em>habit persistence</em>)</strong> toob mudelisse eelmise perioodi jooksevkonto <code>CAₜ₋₁</code>; 2) <strong>likviidsuspiirangud</strong> rikuvad <em>Ricardian equivalence</em>’i, mistõttu valitsuse eelarvetasakaal mõjutab jooksevkontot.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Andmed ja meetod</h3>
+              <ul>
+                <li><strong>Valim:</strong> <strong>33 riiki</strong> (21 OECD riiki + 10 uut EL liikmesriiki + Bulgaaria ja Rumeenia), aastased andmed <strong>1980–2002</strong> (tasakaalustamata paneel, IMF WEO andmebaas).</li>
+                <li><strong>Muutujad:</strong> Sõltuv muutuja on <code>CA / GDP</code>. Selgitavad muutujad: hilistatud jooksevkonto <code>CAₜ₋₁</code>, eelarve ülejääk (<em>fiscal surplus</em>), <code>Δnet_surplus</code> (tabelites <code>Δnet_output</code>), suhteline sissetulek, investeeringute määr ja valitsuskulude määr.</li>
+                <li><strong><code>Δnet_surplus</code> sisu:</strong> <code>net_surplus = suhteline SKP − investeeringud − valitsuskulud</code> (võrreldes valimi keskmisega) ehk kodumaine toodang, mis jääb üle eratarbimiseks. Selle kasv tähendab ajutiselt rohkem ressursse sel aastal.</li>
+                <li><strong>Hindajad (Nickelli nihke vastu):</strong> Kuna <code>CAₜ₋₁</code> tekitab tavalises fikseeritud efektidega mudelis (<strong>LSDV</strong>) <strong>Nickelli nihke</strong> (ja võimaliku endogeensuse), kasutatakse lisaks <strong>Anderson-Hsiao IV</strong> ja <strong>Arellano-Bond GMM</strong> meetodeid. Pikaajalised mõjud: <code>β / (1 − α)</code>.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Tugev püsivus (<em>persistence</em>):</strong> <code>CAₜ₋₁</code> koefitsient on suur ja oluline (LSDV <code>0,58</code>; IV <code>0,71</code>; GMM <code>0,30</code>) — jooksevkonto reageerib fundamentaalidele järk-järgult tarbimisharjumuste tõttu.</li>
+                <li><strong>Intertemporaalne efekt toimib:</strong> <code>Δnet_surplus</code> (<code>Δnet_output</code>) parandab jooksevkontot (LSDV <code>0,41</code>; IV <code>0,40</code>; GMM <code>0,19</code>) — ajutisest lisatulust säästetakse osa tulevikuks.</li>
+                <li><strong>Eelarve ülejääk parandab CA-d:</strong> Lühiajaline mõju on positiivne (LSDV <code>0,09</code>; IV <code>0,25</code>) — eelarvedefitsiit süvendab jooksevkonto puudujääki (<em>Ricardian equivalence</em> ei kehti täielikult).</li>
+                <li><strong>Investeeringud ja suhteline tulu:</strong> Kõrgem investeeringute osakaal viib jooksevkonto puudujääki (<code>-0,41</code> kuni <code>-0,68</code>); kõrgem suhteline tulu seostub parema jooksevkontoga (kiirelt kasvavad madalama tuluga uued EL riigid laenavad sisse).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Uuring ei saa ümber lükata O&amp;R intertemporaalset mudelit, jooksevkonto püsivust (<em>habit formation</em>) ega eelarvetasakaalu mõju. Empiiriline uuring ei "tõesta" teooriat lõplikult (ja paljud regressorid võivad olla endogeensed), kuid mudel kirjeldab nii OECD kui uute EL riikide jooksevkonto dünaamikat hästi.
+          </div>
+        </article>
+
+        <!-- 3. DEMYANYK ET AL. (2008) -->
+        <article id="paper-demyanyk" class="paper" data-paper="demyanyk">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">3. Demyanyk, Ostergaard &amp; Sørensen (2008)</h2>
+              <p class="paper-citation"><em>Risk sharing and portfolio allocation in EMU</em> · European Economy. Economic Papers, no. 334</p>
+            </div>
+            <span class="topic-tag">Riskijagamine</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>O&amp;R 5. peatüki teooria ennustab, et täieliku finantsintegratsiooni korral seotakse riigi tarbimine lahti riigi enda SKP kõikumistest (<em>decoupling</em>) ja seotakse kogu integratsiooniala toodanguga. Autorid testivad, kas 1990ndate lõpu finantsintegratsioon ja <strong>euro kasutuselevõtt</strong> suurendasid sissetuleku ja tarbimise riskijagamist EL-is ja euroalal (EMU).</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Kaks kanalit:</strong> 1) <strong>Sissetuleku silumine</strong> (<code>GDP → GNI</code>) toimub läbi välisvaradelt saadava netoteguritulu (võlakirjad, aktsiad, FDI); 2) <strong>Tarbimise silumine</strong> (<code>GDP → C</code>) hõlmab lisaks ka säästmist ja laenamist (krediiditurg).</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Andmed ja meetod</h3>
+              <ul>
+                <li><strong>Kaks perioodi:</strong> Euro-eelne periood <strong>1995–1999</strong> vs euro-järgne periood <strong>2000–2006</strong> (euroala riigid, vanad EL riigid, uued EL riigid ja kogu EL).</li>
+                <li><strong>Ristandmete ja paneelregressioonid</strong> (riigi fikseeritud efektidega; Asdrubali, Sørensen &amp; Yosha metoodika):</li>
+              </ul>
+              <div class="formula">
+                Δlog GNIᵢₜ − Δlog GNIₜ = μᵢ + κ · (Δlog GDPᵢₜ − Δlog GDPₜ) + εᵢₜ<br>
+                Riskijagamise määr = 1 − κ   (täielik silumine: κ = 0 ⇒ 100%)
+              </div>
+              <ul>
+                <li>Sama võrrandit hinnatakse ka tarbimise (<code>C</code>) jaoks. Lisaks testitakse, kas suuremad riigispetsiifilised välisvarade portfellid selgitavad paremat riskijagamist.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Üldine riskijagamine on madal:</strong> Nii EL-is kui ka euroalal on riskijagamine piiratud ja jääb tugevalt alla USA osariikide vahelisele riskijagamisele (Euroopa riikide piiriülene ettevõtete ja varade omand on endiselt väike).</li>
+                <li><strong>Tarbimist silutakse rohkem kui sissetulekut:</strong> Paneelihinnangutes oli euroalal tarbimise riskijagamine ~42–53%, samas kui sissetuleku riskijagamine oli 1995–1999 nullilähedane ja 2000–2006 vaid ~15,7%. Uutes EL riikides oli tarbimise silumine eriti madal (krediidibuum võimendas tarbimist koos SKP kasvuga).</li>
+                <li><strong>Euro ei suurendanud riskijagamist:</strong> Sissetuleku ja tarbimise riskijagamine ei näidanud pärast euro kasutuselevõttu selget ega järjepidevat kasvu (vanade EL riikide rühmas näitajad kohati isegi langesid).</li>
+                <li><strong>Välisvarade mõju ebaselge:</strong> Suuremate välisvarade (aktsiad, võlakirjad, FDI) ja parema riskijagamise vahel ei leitud selget seost; ühtlustunud võlakirjaintressid ei paku euroalas märkimisväärset riskijagamist.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Sissetuleku ja tarbimise riskijagamine EL-is ja euroalal on piiratud (tarbimist silutakse rohkem kui tulu), <strong>euro tulek ei suurendanud riskijagamist</strong> ning piiratud riskijagamise täpsed põhjused jäävad suuresti ebaselgeks.
+          </div>
+        </article>
+
+        <!-- 4. MEESE & ROGOFF (1983) -->
+        <article id="paper-meese" class="paper" data-paper="meese">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">4. Meese &amp; Rogoff (1983)</h2>
+              <p class="paper-citation"><em>Empirical exchange rate models of the seventies: do they fit out of sample?</em> · Journal of International Economics, vol. 14, nos. 1–2, pp. 3–24</p>
+            </div>
+            <span class="topic-tag">Vahetuskursid</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>Pärast Bretton Woodsi fikseeritud kursside süsteemi lagunemist (1971–1973) hakkasid peamised valuutad vabalt ujuma ja järsult kõikuma. Autorid küsivad: kui hästi ennustavad 1970ndate majandusteooriatel põhinevad vahetuskursi mudelid tulevast kurssi <strong>valimiväliselt (<em>out-of-sample</em>)</strong>, kui panna nad võistlema kõige lihtsama "teadmatuse" mudeliga — <strong>juhusliku ekslemisega (<em>random walk</em>)</strong>?</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Teooriatele antakse parim võimalik eelis:</strong> Struktuursete mudelite prognoosid arvutatakse kasutades tulevaste selgitavate muutujate <strong>tegelikke realiseerunud (<em>ex-post</em>) väärtusi</strong> — infot, mida päriselu prognoosijal tegelikult poleks!</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Andmed ja meetod</h3>
+              <ul>
+                <li><strong>Valim:</strong> Kuised andmed <strong>märts 1973 – juuni 1981</strong> (rulluv prognoosiperiood nov 1976 – juuni 1981). Valuutad: <strong>USD/GBP, USD/DEM, USD/JPY ja kaubandusega kaalutud dollar</strong>.</li>
+                <li><strong>3 struktuurset mudelit</strong> (USA vs välisriigi vahed: rahapakkumine <code>m</code>, tulu <code>y</code>, lühiajaline intress <code>rs</code>, oodatav inflatsioon <code>πᵉ</code>, kumuleeritud kaubandusbilanss):
+                  <strong>Frenkel-Bilson</strong> (paindlikud hinnad), <strong>Dornbusch-Frankel</strong> (jäigad hinnad) ja <strong>Hooper-Morton</strong> (jäigad hinnad + kaubandusbilanss).</li>
+                <li><strong>Aegridade mudelid ja võrdlusalused:</strong> Ühemuutujaline autoregressioon (AR), vektor-autoregressioon (VAR), forvardkurss ja <strong>random walk</strong> (homne kurss = tänane kurss).</li>
+                <li><strong>Hindamine:</strong> Rulluvad hinnangud (<em>rolling estimations</em>) <strong>1, 3, 6 ja 12 kuu</strong> horisondil; täpsust võrreldakse näitajatega <code>ME</code> (keskmine viga), <code>MAE</code> (keskmine absoluutviga) ja <code>RMSE</code> (ruutkeskmine viga).</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Ükski mudel ei löö random walk’i:</strong> Ükski struktuurne ega aegridade mudel (ega ka forvardkurss) ei saavutanud ühelgi horisondil (1–12 kuud) madalamat <strong>RMSE</strong>-d kui <em>random walk</em> — isegi siis, kui struktuursetele mudelitele anti ette tegelikud tulevikuandmed.</li>
+                <li><strong>Süstemaatilist nihet pole:</strong> Keskmised prognoosivead (<code>ME</code>) on väikesed ja mõlema märgiga — mudelid ei üle- ega alahinda kurssi süstemaatiliselt.</li>
+                <li><strong>Tulemus on väga püsiv:</strong> Tulemused ei paranenud oluliselt ka siis, kui rahapakkumise asemel kasutati hinnatasemeid (PPP), hinnati mudeleid esimestes diferentsides või kombineeriti eri mudelite prognoose.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Parim valimiväline lühiajaline (1–12 kuu) vahetuskursi prognoos on <strong>random walk</strong> (tänane kurss). See pole tegelikult üllatav: kui kurssi oleks 1–12 kuud ette kerge ennustada, saaks sellega kohe raha teenida ja turutehingud liigutaksid kursi juba täna paika. See 1983. aasta põhitulemus pole tänaseni sisuliselt ümber lükatud.
+          </div>
+        </article>
+
+        <!-- 5. FILIPOZZI & STAEHR (2013) -->
+        <article id="paper-filipozzi" class="paper" data-paper="filipozzi">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">5. Filipozzi &amp; Staehr (2013)</h2>
+              <p class="paper-citation"><em>Covered interest parity and the global financial crisis in four Central and Eastern European countries</em> · Eastern European Economics, vol. 51, no. 1, pp. 21–35</p>
+            </div>
+            <span class="topic-tag">Intressipariteet (CIP)</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>Kui hästi kehtib <strong>kaetud intressipariteet (CIP)</strong> neljas ujuva vahetuskursiga Kesk- ja Ida-Euroopa (KIE) riigis enne, ajal ja pärast 2008. aasta globaalset finantskriisi?</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Miks see loeb:</strong> CIP on efektiivsete turgude hüpoteesi (<strong>EMH</strong>) klassikaline test, sest teoorias peaks peaaegu riskivaba arbitraaž tagama võrduse <code>forvardpreemia = intressierinevus</code>. Praktikas sõltuvad CIP toimimisest eksportijad ja importijad, kes maandavad forvarditega valuutariski. Kriisiajal võivad aga likviidsuspuudus, vastaspoole risk ja infohäired arbitraaži halvata.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Andmed ja meetod</h3>
+              <ul>
+                <li><strong>Valim:</strong> 4 ujuva kursiga KIE riiki — <strong>Tšehhi (CZ), Ungari (HU), Poola (PL) ja Rumeenia (RO)</strong>; kuised Bloombergi andmed <strong>2004–2011</strong> (euro suhtes, 3-kuulised pankadevahelised intressid vs 3-kuu Euribor).</li>
+                <li><strong>CIP kõrvalekalle:</strong> <code>DEV = 3-kuu forvardpreemia − intressierinevus</code>. Kui <code>DEV &lt; 0</code>, on kodumaises varas kõrgem tootlus (kodumaine riski-/likviidsuspreemia); kui <code>DEV &gt; 0</code>, siis välismaine riskipreemia.</li>
+                <li><strong>Globaalse ja kohaliku riski eraldamine:</strong> <code>VIX</code> mõõdab globaalset riski (S&amp;P500 oodatav volatiilsus) ja <code>CDS</code> (5-a riigivõlakirja CDS-spread) kohalikku riski. Kuna need korreleeruvad, eraldatakse igale riigile puhas riigispetsiifiline komponent <code>CDSU</code> regressioonist <code>CDS = c + b·VIX + CDSU</code>.</li>
+              </ul>
+              <div class="formula">
+                DEV = Constant + α·VIX' + β·CDSU' + γ·SPREAD' + ε   (OLS, Newey-West standardvead)
+              </div>
+              <ul>
+                <li>Selgitavatest muutujatest on keskmised maha lahutatud, et <code>Constant</code> näitaks riigi ajas püsivat keskmist riski-/likviidsuspreemiat.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Suured erinevused riigiti (enne vs pärast kriisi):</strong>
+                  <strong>Rumeenias</strong> ei kehtinud CIP kunagi (forvardturg ei toiminud efektiivselt; hiiglaslik püsiv kodumaine riskipreemia <code>Constant = -1,188***</code>, kuid ei VIX ega CDSU ole olulised).
+                  <strong>Tšehhis, Ungaris ja Poolas</strong> kehtis CIP enne 2008. a kriisi hästi, kuid katkes kriisi ajal ja püsis häirituna ka pärast seda.</li>
+                <li><strong>Keskpankade sekkumine:</strong> Kriisis sekkusid Ungari (5 paketti valuutavahetustehinguid) ja Poola (<em>Confidence Pact</em>, iganädalased swapid); Tšehhi ei sekkunud; Rumeeniat toetas Viini initsiatiiv.</li>
+                <li><strong>Riskitegurite mõju (Tabel 2):</strong>
+                  <strong>Ungaris ja Poolas</strong> suurendavad kodumaist riskipreemiat nii globaalne risk (<code>VIX</code> negatiivne ja oluline) kui ka kohalik risk (<code>CDSU</code> negatiivne ja oluline; <code>R² = 0,43–0,50</code>).
+                  <strong>Tšehhis</strong> mõjub negatiivselt vaid kohalik risk (<code>CDSU</code>), samas kui globaalse riski (<code>VIX</code>) koefitsient on kergelt positiivne (<code>+0,009*</code> — viitab Tšehhi krooni suhtelisele "turvasadama" rollile piirkonnas) ning püsiv konstant (<code>-0,042</code>) pole oluline.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Rumeenias ei kehti CIP üldse; Tšehhis, Ungaris ja Poolas kehtis CIP enne globaalset finantskriisi, kuid katkes kriisi ajal ja järel. Ungarit ja Poolat mõjutavad nii globaalne (VIX) kui kohalik risk (CDSU), Tšehhit aga globaalne risk samamoodi ei taba.
+          </div>
+        </article>
+
+        <!-- 6. BEGG (1998) -->
+        <article id="paper-begg" class="paper" data-paper="begg">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">6. Begg (1998)</h2>
+              <p class="paper-citation"><em>Pegging out: lessons from the Czech exchange rate crisis</em> · Journal of Comparative Economics, vol. 26, pp. 669–690</p>
+            </div>
+            <span class="topic-tag">Valuutakriis</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p>1990ndate algul oli Tšehhi KIE "eeskujuriik" (<em>poster boy</em>): kiire erastamine, korras riigieelarve, kiire kasv ja stabiilne fikseeritud vahetuskurss (1991: USD ±0,5%; 1993: 65% DEM / 35% USD korv ±0,5%; veebr 1996: koridori laiendati ±7,5%). Ometi tabas Tšehhi krooni <strong>mais 1997 spekulatiivne rünnak</strong> ja 26.–27. mail loobuti fikseeritud kursist juhitava ujuva kursi kasuks (referents DEM). Miks kriis tekkis?</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Kriisi kulg (mai 1997):</strong> 15. mail kukkus kroon järsult koridori alumisse äärde; keskpank kaitses kurssi steriliseerimata sekkumistega (reservid vähenesid, intressid hüppasid üles, Lombard-laen suleti), kuid poliitilise eelarvekärpe tahte puudumisel tuli 26. mai õhtul kursist loobuda.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Teooriad ja konkureerivad diagnoosid</h3>
+              <ul>
+                <li><strong>Kolm kriisimehhanismi:</strong> 1) <em>1. põlvkond (Krugman 1979)</em> — jätkusuutmatu poliitika kurnab reservid; 2) <em>2. põlvkond (Obstfeld 1995/1996)</em> — mitu tasakaalu ja isetäituvad ootused; 3) <em>Nakkus (contagion)</em> — fundamentaalne ülekandumine või ootuste koordineerimise signaal (<em>sunspot</em>).</li>
+                <li><strong>Konkureerivad põhjused Tšehhis (4.1–4.6):</strong>
+                  ~10% inflatsioon tõi kaasa reaalse vahetuskursi (<code>REER</code>) kallinemise;
+                  <strong>jooksevkonto puudujääk paisus</strong> kiiresti (<code>+2,2%</code> 1993 → <code>-0,2%</code> 1994 → <code>-2,9%</code> 1995 → <code>-8,2%</code> SKP-st 1996);
+                  erastamise ja FDI aeglustumisel hakkasid reservid 1996–1997 kahanema;
+                  rahapoliitika karmistamine tõi sisse lisakapitali ning nõrk ettevõtete juhtimine ja palgakasv süvendasid tarbimis- ja impordibuumi.</li>
+                <li><strong>Varasem väljumine (4.6):</strong> Sujuvalt saab fikseeritud kursist väljuda vaid enne, kui turud seda ootavad; ülekuumenevas majanduses 1996 oleks ujuv kurss ilmselt veelgi kallinenud.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused ja "kui kõva maandumine?"</h3>
+              <ul>
+                <li><strong>Ei sobi puhtasse 1. põlvkonna mudelisse:</strong> Tšehhi riigieelarve oli enne kriisi sisuliselt korras (puudus klassikaline Krugmani fiskaaldefitsiit) ning reservide langus polnud nii dramaatiline kui tavamudelis.</li>
+                <li><strong>Üllatavalt kiire taastumine:</strong> Kohe pärast ujuvale kursile minekut kroon odavnes ja reservide väljavool peatus. <strong>Juba paari kuu pärast</strong> (juuli–august 1997) olid reaalintressid, reaalne vahetuskurss (<code>REER</code>) ja välisvaluutareservid peaaegu kriisieelsel tasemel tagasi — negatiivsed mõjud jäid väikeseks.</li>
+                <li><strong>Miks just mai 1997?</strong> Fundamentaalides oli küll nõrkusi ja tuleviku jätkusuutlikkus oli küsitav, kuid järsk pööre ja kiire taastumine viitavad tugevale <strong>isetäituvate ootuste</strong> komponendile.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            Begg kaldub Tšehhi 1997. aasta kriisi tõlgendamisel <strong>2. põlvkonna (isetäituvate ootuste) kriisi</strong> suunas, ehkki fundamentaalides oli nõrkusi (eriti -8,2% jooksevkonto defitsiit ja aeglustunud reformid). Peamine õppetund: isetäituvate kriiside vältimiseks peavad fikseeritud kursiga riigi fundamentaalnäitajad (sh riigieelarve) olema <strong>väga tugevad</strong> (vrd Eesti valuutakomitee).
+          </div>
+        </article>
+
+        <!-- 7. DEGLER & STAEHR (2021) -->
+        <article id="paper-degler" class="paper" data-paper="degler">
+          <div class="paper-head">
+            <div>
+              <h2 class="paper-title">7. Degler &amp; Staehr (2021)</h2>
+              <p class="paper-citation"><em>Price and income convergence and the dynamic Penn effect in Central and Eastern Europe</em> · Economic Change and Restructuring, vol. 54, no. 3, pp. 621–635</p>
+            </div>
+            <span class="topic-tag">Hinnakonvergents</span>
+          </div>
+          <div class="paper-body">
+            <div>
+              <h3 class="subhead">Uurimisküsimus ja taust</h3>
+              <p><em>Staatiline Penni efekt</em> tähendab, et rikkamates riikides on kõrgem hinnatase; <strong>dünaamiline Penni efekt</strong> tähendab, et ühe riigi sissetulek ja ühises valuutas hinnatase liiguvad <strong>ajas koos</strong> (tulude konvergents toob kaasa reaalse kallinemise — kas nominaalkursi tugevnemise või kõrgema inflatsiooni kaudu).</p>
+              <ul style="margin-top:10px;">
+                <li><strong>Miks oluline:</strong> Kõrgem inflatsioon võib moonutada hinnasignaale, mõjutada konkurentsivõimet ja muuta raskeks <strong>Maastrichti kriteeriumide</strong> (stabiilne kurss + madal inflatsioon) täitmise euroalaga liitumisel.</li>
+                <li><strong>Teoreetilised selgitused:</strong> Puudub üks otsene mudel, kuid kaudsed mehhanismid on Balassa-Samuelsoni efekt (tootlikkuse kasv), kapitali süvenemine (Bhagwati), <em>pricing to market</em>, kvaliteedi tõus, maksude kasv (Wagneri seadus) ja hindade liberaliseerimine.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="subhead">Andmed ja meetod</h3>
+              <ul>
+                <li><strong>Valim:</strong> <strong>11 KIE EL liikmesriiki</strong> (BG, CZ, EE, HR, LV, LT, HU, PL, RO, SI, SK), Eurostati aastased andmed <strong>1995–2018</strong> (võrdlusbaas <strong>EU15 = 100</strong>).</li>
+                <li><strong>Muutujad:</strong> <code>LY</code> = log suhtelisest SKP-st elaniku kohta (ostujõuga korrigeeritud); <code>LPY</code> = log suhtelisest SKP hinnatasemest ühises valuutas (<code>ΔLPY &gt; 0</code> = reaalne kallinemine). Lisakontrollmuutujad: fikseeritud kursi dummy (<code>FIXED</code>), kaubandusavatus (<code>OPENNESS</code>) ja valitsuskulude osakaal (<code>GOVSIZE</code>).</li>
+                <li><strong>Pooled Mean Group (PMG, Pesaran et al. 1999):</strong> Maksimaalse tõepära ARDL-veakorrektsioonimudel (<code>LPY</code> ja <code>LY</code> on ühikjuurega <code>I(1)</code>, muutused <code>I(0)</code>). Eeldab <strong>ühist pikaajalist seost</strong> kõigile riikidele (v.a fikseeritud efektid), kuid lubab <strong>riigispetsiifilist lühiajalist kohanemiskiirust</strong> (<code>EC(-1)</code>). Tugevuskontroll ka DOLS-iga.</li>
+              </ul>
+            </div>
+            <div class="paper-col-full">
+              <h3 class="subhead">Peamised tulemused</h3>
+              <ul>
+                <li><strong>Tugev dünaamiline Penni efekt:</strong> Pikaajaline hinnataseme elastsus sissetuleku suhtes on <strong>veidi alla 0,5</strong> (baasmudelis <code>0,436***</code>; trendiga <code>0,502***</code>) — 10% suhtelise sissetuleku kasvuga kaasneb pikas plaanis ~4,4–5% suhtelise hinnataseme tõus.</li>
+                <li><strong>Aeglane keskmine kohanemine:</strong> Keskmine veakorrektsioonikoefitsient on <code>Av[EC(-1)] = -0,311***</code> — igal aastal sulgub keskmiselt ~30% kõrvalekaldest (poolestusaeg ~2 aastat), mis võimaldab pikemaajalisi kõrvalekaldeid pikaajalisest seosest.</li>
+                <li><strong>Suured erinevused riigiti:</strong> Kiire kohanemine esineb nt Rumeenias (<code>-0,57</code>), Leedus (<code>-0,47</code>), Eestis (<code>-0,38</code>) ja Bulgaarias (<code>-0,36</code>); kõrgema algtasemega riikides (Tšehhi <code>-0,12</code>, Slovakkia <code>-0,07</code>, Sloveenia <code>-0,22</code>, Poola) on kohanemine aeglasem või ebatäpselt hinnatud.</li>
+                <li><strong>Stabiilsed tulemused:</strong> Finantskriisi aastate (2008–2010) väljajätmine, riigivalimi muutmine või lisamuutujate (<code>FIXED</code>, <code>OPENNESS</code>, <code>GOVSIZE</code>) lisamine muudab tulemusi väga vähe.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-label">Põhijäreldus eksamiks</span>
+            KIE riikides kehtib selge <strong>dünaamiline Penni efekt</strong> (elastsus ~0,44–0,50), kuid hinnataseme kohanemine on aeglane (~30% aastas) ja riigiti väga erinev. Seetõttu on kiiresti järele jõudvatel riikidel (vrd EKP 2010 aruanne Eesti kohta) keeruline hoida inflatsiooni ja nominaalkurssi korraga püsivalt madalal.
+          </div>
+        </article>
+
+      </section>
+
+      <div id="empty-state" class="empty-state hidden" role="status">
+        <p>Ühtegi artiklit ei vastanud otsingule.</p>
+        <button type="button" onclick="resetArticleView()">Näita kõiki 7 artiklit</button>
       </div>
 
-      <!-- 4. O&R CH 4 -->
-      <div class="section-card topic-block" data-cat="or4">
-        <div class="section-header">
-          <div class="section-title">💇 4. Balassa-Samuelsoni efekt ja reaalne vahetuskurss (O&R 4. ptk: 4.1–4.2.3)</div>
-          <span class="badge">Hinnatase</span>
+      <!-- HIDDEN BY DEFAULT: OTHER COURSE MATERIAL (THEORY, CHEAT SHEET, EXERCISES, FLASHCARDS, QUIZ) -->
+      <section id="extra-materials" class="extra-wrap hidden" aria-label="Muu vaheeksami materjal">
+        <div class="extra-bar">
+          <h2>Muu vaheeksami materjal (teooria, spikker, harjutused, mälukaardid, test)</h2>
+          <button type="button" class="btn-subtle" onclick="toggleExtras()">Peida muu materjal</button>
         </div>
-        <div class="grid-2">
-          <div class="box">
-            <h3>Miks on teenused vaestes riikides odavamad ja miks hinnatase konvergeerub?</h3>
-            <ul>
-              <li>• Majanduses on 2 sektorit: <strong>kaubeldavad kaubad (T)</strong> (nt tööstus, kus hinda dikteerib maailmaturg) ja <strong>mittekaubeldavad teenused (N)</strong> (nt juuksur, kinnisvara, restoranid).</li>
-              <li>• Tööjõud saab riigisiseselt vabalt T ja N sektori vahel liikuda → <strong>palgatase W on mõlemas sektoris võrdne</strong>.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Balassa-Samuelsoni ahelreaktsioon</h3>
-            <div class="formula-box">
-              A_T ↑  ⇒  W ↑ (kogu riigis)  ⇒  P_N ↑  ⇒  P ↑ (Reaalne kallinemine)
-            </div>
-            <ul>
-              <li>1. Arenevas riigis kasvab tootlikkus kiiresti eksportivas sektoris (<code>A_T ↑</code>).</li>
-              <li>2. Eksportsektor tõstab palku (<code>W ↑</code>).</li>
-              <li>3. Et töötajaid hoida, peab ka teenindussektor (N) tõstma palku (<code>W ↑</code>), kuigi juuksuri tootlikkus (<code>A_N</code>) pole kasvanud.</li>
-              <li>4. Kõrgema palga maksmiseks tõusevad teenuste hinnad (<code>P_N ↑</code>) → riigi üldine hinnatase tõuseb!</li>
-            </ul>
-          </div>
-        </div>
-      </div>
 
-      <!-- 5. O&R CH 5 -->
-      <div class="section-card topic-block" data-cat="or5">
-        <div class="section-header">
-          <div class="section-title">🛡️ 5. Määramatus ja riskijagamine finantsturgudel (O&R 5. ptk)</div>
-          <span class="badge">Finantsturud</span>
+        <div class="extra-tabs" role="tablist" aria-label="Muu materjali vaated">
+          <button id="exmode-theory" class="active" type="button" onclick="setExtraMode('theory')">Teooria &amp; spikker</button>
+          <button id="exmode-fc" type="button" onclick="setExtraMode('fc')">Mälukaardid (21)</button>
+          <button id="exmode-quiz" type="button" onclick="setExtraMode('quiz')">Enesekontroll (10)</button>
         </div>
-        <div class="grid-2">
-          <div class="box">
-            <h3>5.1. Arrow-Debreu (AD) väärtpaberid ja Täiskindlustus</h3>
-            <div class="formula-box">
-              Arbitraaž: ∑ p(s) = 1 / (1 + r)<br>
-              Aktuaarselt õiglane hind: p(1) / p(2) = π(1) / π(2)<br>
-              Täiskindlustus: C₂(1) = C₂(2) = ... = C₂(S)
-            </div>
-            <ul>
-              <li>• <strong>AD-väärtpaber:</strong> Maksab 1 ühiku perioodil 2 ainult juhul, kui realiseerub seisund <em>s</em> (nt halb saak).</li>
-              <li>• <strong>Täielikud turud (Complete markets):</strong> AD-väärtpabereid saab osta iga võimaliku tulevikuseisundi vastu.</li>
-              <li>• Kui AD-hinnad on <strong>aktuaarselt õiglased</strong> (vastavad täpselt sündmuste tõenäosustele π), valib riskikartlik inimene <strong>täieliku kindlustuse</strong> — tarbimine on igas seisundis identne!</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>5.2. Tarbimise lahtisidumine & Home Bias Puzzle</h3>
-            <div class="formula-box">
-              C(s) = μ · Yʷ(s)   (fikseeritud osakaal maailma toodangust)
-            </div>
-            <ul>
-              <li>• <strong>Globaalne tasakaal:</strong> Riigispetsiifilised (idiosünkraatilised) riskid kaubeldakse täielikult minema. Alles jääb vaid maailma kogurisk.</li>
-              <li>• <strong>Lahtisidumine (Decoupling):</strong> Riigi tarbimine sõltub ainult maailma toodangust, mitte riigi enda SKP šokkidest!</li>
-              <li>• <strong>Empiiriline paradoks & Home Equity Bias Puzzle (lk 304–306):</strong> Praktikas korreleerub tarbimine riikide vahel oodatust vähem ja investorid hoiavad lõviosa portfellist kodumaistes aktsiates (tehingukulud, infoprobleemid, juriidilised barjäärid).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
 
-      <!-- 6. LEVI CH 7 & 8 -->
-      <div class="section-card topic-block" data-cat="levi">
-        <div class="section-header">
-          <div class="section-title">💱 6. Hinnatasemed (PPP) ja Intressipariteedid (Levi 7. ja 8. ptk)</div>
-          <span class="badge">Valuutaturud</span>
-        </div>
-        <div class="grid-2">
-          <div class="box">
-            <h3>6.1. Ostujõu pariteet (PPP — Levi 7. ptk)</h3>
-            <div class="formula-box">
-              1. LOOP (1 kaup): Pᵢ = S · Pᵢ*<br>
-              2. Absoluutne PPP: P = S · P*<br>
-              3. Suhteline PPP: ΔS / S ≈ π - π*<br>
-              4. Ootustel põhinev PPP: ΔSᵉ / S ≈ πᵉ - π*ᵉ
+        <!-- EXTRA: THEORY & CHEAT SHEET -->
+        <div id="extra-theory">
+          <div class="extra-card">
+            <h3>Eksamispikker 2 minutiga</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Teema / Mudel</th>
+                    <th>Põhivalem / Reegel</th>
+                    <th>Majanduslik sisu ühe lausega</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Suhteline eelis (Ricardo)</strong></td><td><code>MRT = |ΔGood 2 / ΔGood 1|</code></td><td>Spetsialiseeru kaubale, mille alternatiivkulu (MRT) on madalaim — isegi kui teine riik on kõiges parem.</td></tr>
+                  <tr><td><strong>Heckscher-Ohlin</strong></td><td><code>Rikkalik tegur → Eksport</code></td><td>Riik ekspordib kaupa, mille tootmine kasutab intensiivselt riigis külluslikku (odavat) tootmistegurit.</td></tr>
+                  <tr><td><strong>Jooksevkonto (CA)</strong></td><td><code>CA = S - I = B(t+1) - B(t)</code></td><td>Kui säästad rohkem kui investeerid (S &gt; I), laenad ülejäägi välismaale ja välisvarad kasvavad.</td></tr>
+                  <tr><td><strong>Euleri võrrand</strong></td><td><code>u'(C₁) = β(1+r)u'(C₂)</code></td><td>Tarbimise silumine: tänase ja homse tarbimise piirkasulikkuse suhe võrdub intressimääraga.</td></tr>
+                  <tr><td><strong>Metzleri diagramm</strong></td><td><code>A₁↑ ⇒ CA₁↑ | A₂↑ ⇒ CA₁↓</code></td><td>Ajutine tulu kasv täna → säästad → CA paraneb. Oodatav buum tulevikus → investeerid ja laenad täna → CA puudujääk.</td></tr>
+                  <tr><td><strong>Balassa-Samuelson</strong></td><td><code>A_T↑ ⇒ W↑ ⇒ P_N↑ ⇒ P↑</code></td><td>Eksportsektori tootlikkuse kasv tõstab palku igal pool → teenuste hind tõuseb → hinnatase kallineb.</td></tr>
+                  <tr><td><strong>O&amp;R Ptk 5 (Risk)</strong></td><td><code>C₂(1) = C₂(2)</code></td><td>Aktuaarselt õiglase hinna korral maandatakse riigiriskid täielikult; tarbimine sõltub vaid maailma toodangust.</td></tr>
+                  <tr><td><strong>Levi: Suhteline PPP</strong></td><td><code>ΔS / S ≈ π - π*</code></td><td>Kõrgema inflatsiooniga riigi valuuta odavneb täpselt inflatsioonide vahe võrra.</td></tr>
+                  <tr><td><strong>Levi: CIP &amp; UIP</strong></td><td><code>r - r* ≈ (F - S)/S | (Sᵉ - S)/S</code></td><td>CIP maandab valuutariski forvardiga. UIP põhineb ootustel ja eeldab riskineutraalsust.</td></tr>
+                </tbody>
+              </table>
             </div>
-            <ul>
-              <li>• <strong>Miks absoluutne PPP ei kehti?</strong> Transpordikulud, tollid, erinevad tarbimiskorvid (Saksamaal õlu, Prantsusmaal vein), mittekaubeldavad teenused (Balassa-Samuelson).</li>
-              <li>• <strong>Eurostati tabel (EL hinnatasemed):</strong> Absoluutne PPP ei kehti. Suhteline PPP kehtib riikides, kus hinnavahe püsib konstantne (nt Taani), aga <strong>ei kehti</strong> konvergeeruvates riikides (Eesti, Tšehhi), kus hinnatase kasvab kiiremini.</li>
-            </ul>
           </div>
-          <div class="box">
-            <h3>6.2. Intressipariteedid (CIP ja UIP — Levi 8. ptk)</h3>
-            <div class="formula-box">
-              CIP (Kaetud): r_$ - r_£ ≈ (F - S) / S = f<br>
-              UIP (Katmata): r_$ - r_£ ≈ (Sᵉ - S) / S<br>
-              Fisher-Open: r - πᵉ ≈ r* - π*ᵉ
-            </div>
-            <ul>
-              <li>• <strong>CIP:</strong> Valuutarisk on maandatud forvardlepinguga (F). Kui CIP ei kehti, tekib riskivaba arbitraaž, mis toob turu kohe paika.</li>
-              <li>• <strong>Miks CIP-st tekivad väikesed kõrvalekalded?</strong> 1) Tehingukulud (tegevusetuse tsoon), 2) Poliitiline risk, 3) Maksud (kapitalikasumi vs intressitulu maksumäär), 4) Likviidsuserinevused.</li>
-              <li>• <strong>UIP:</strong> Forvardlepingut ei tehta; tuginetakse oodatavale kursile Sᵉ. <strong>Eeldab riskineutraalsust!</strong> Riskikartlikkuse korral lisandub riskipreemia.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
 
-      <!-- 7. EMPIRICAL PAPERS -->
-      <div class="section-card topic-block" data-cat="emp">
-        <div class="section-header">
-          <div class="section-title">📊 7. Seitse empiirilist teadusartiklit (Uurimisküsimus, Meetod, Tulemused)</div>
-          <span class="badge">Empiirika</span>
-        </div>
-        <div class="grid-3">
-          <div class="box">
-            <h3>1. Gräbner et al. (2021)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Understanding Economic Openness</em></p>
-            <ul>
-              <li>• <strong>Mõõdikud:</strong> <em>De jure</em> (seadused, tariifid) vs <em>De facto</em> (kaubanduse/finantside maht); Reaalne vs Finants; Hübriid (KOF).</li>
-              <li>• <strong>Bruto vs Lisandväärtus:</strong> Auto importimine ja triibu peale värvimine näitab suurt brutokaubandust, kuid väikest lisandväärtust!</li>
-              <li>• <strong>Tulemus 1:</strong> Erinevad avatuse mõõdikud korreleeruvad omavahel väga nõrgalt (eriti muutustes Δ).</li>
-              <li>• <strong>Tulemus 2:</strong> Seos majanduskasvuga on <strong>äärmiselt tundlik ja habras</strong> (ebaloogilised märgid, vähe olulisi tulemusi, pöördkusaalsus).</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>2. Bussière et al. (2006)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Current Account Dynamics in OECD & New EU</em></p>
-            <ul>
-              <li>• <strong>Andmed & Meetod:</strong> 33 riiki (1980–2002). Dünaamiline paneel (sisaldab <code>CAₜ₋₁</code>). Kuna LSDV annab <em>Nickelli nihke</em>, kasutatakse <strong>Anderson-Hsiao IV ja Arellano-Bond GMM</strong> meetodeid.</li>
-              <li>• <strong>Muutujad:</strong> <code>CA/GDP</code> sõltub <code>CAₜ₋₁</code>, eelarve ülejäägist, <code>Δnet_surplus</code> (ajutine vaba tulu), suhtelisest tulust ja investeeringutest.</li>
-              <li>• <strong>Tulemused:</strong> Ei saa ümber lükata O&R intertemporaalset teooriat (<code>Δnet_surplus</code> parandab CA-d), CA-l on tugev inerts (habit persistence) ja valitsuse eelarve mõjutab CA-d.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>3. Demyanyk et al. (2008)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Risk Sharing and Portfolio Allocation in EMU</em></p>
-            <ul>
-              <li>• <strong>Teooria:</strong> O&R 5. ptk — finantsintegratsioon peaks lahti siduma riigi SKP ja tarbimise.</li>
-              <li>• <strong>Meetod:</strong> Ristandmete ja paneelregressioonid (1995–1999 vs 2000–2006). Mõõdetakse sissetuleku silumist (GDP vs GNI) ja tarbimise silumist (GDP vs C). Täielik silumine: <code>β = 1 (100%)</code>.</li>
-              <li>• <strong>Tulemus 1:</strong> Riskijagamine EL-is ja euroalal on üldiselt madal; tarbimist silutakse rohkem kui sissetulekut.</li>
-              <li>• <strong>PÕHILEID:</strong> <strong>Euro tulek EI suurendanud riskijagamist!</strong> Põhjused on ebaselged.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>4. Begg (1998)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Pegging Out: Lessons from the Czech Exchange Rate Crisis</em></p>
-            <ul>
-              <li>• <strong>Küsimus:</strong> Miks loobus Tšehhi mais 1997 spekulatiivse rünnaku järel fikseeritud kursist — halvad fundamentaalid või isetäituvad ootused?</li>
-              <li>• <strong>Meetod:</strong> Juhtumiuuring: makronäitajad 1991–1997 (<code>REER</code>, <code>CA</code>, reservid, intressid) vs valuutakriiside teooriad (1. põlvkond Krugman, 2. põlvkond Obstfeld, nakkus).</li>
-              <li>• <strong>Nõrkused:</strong> palgad kasvasid kiiremini kui tootlikkus (<code>REER ↑</code>), <code>CA</code> 1996 ≈ −8% SKP-st, reservid kahanesid, eelarvet ei karmistatud.</li>
-              <li>• <strong>Tulemus:</strong> Pärast kriisi taastus kõik kiiresti → Begg kaldub <strong>isetäituva (2. põlvkonna) kriisi</strong> poole.</li>
-              <li>• <strong>Õppetund:</strong> Fikseeritud kursi korral ei pruugi tasakaalus eelarvest piisata — vaja võib olla <strong>eelarve ülejääki</strong>.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>5. Degler & Staehr (2021)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Price and Income Convergence and the Dynamic Penn Effect in CEE</em></p>
-            <ul>
-              <li>• <strong>Küsimus:</strong> Kas 11 KIE EL-riigis kasvavad sissetulek ja hinnatase (samas valuutas, vs EL15) koos — <strong>dünaamiline Penni efekt</strong>?</li>
-              <li>• <strong>Meetod:</strong> 1995–2018, <strong>Pooled Mean Group (PMG)</strong>: ühine pikaajaline seos, riigiti erinev lühiajaline kohanemine.</li>
-              <li>• <strong>Tulemus 1:</strong> Efekt on olemas; <strong>pikaajaline elastsus ≈ 0,5</strong> (sissetulek +10% → hinnatase ~+5%).</li>
-              <li>• <strong>Tulemus 2:</strong> Kohanemine on <strong>aeglane</strong> (~30% vahest aastas, poolitub ~2 a) ja riigiti väga erinev.</li>
-              <li>• <strong>Miks oluline:</strong> rikastumine → reaalne kallinemine → raskused Maastrichti inflatsioonikriteeriumiga (vt Balassa-Samuelson).</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>6. Filipozzi & Staehr (2013)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>CIP and the Global Financial Crisis in Four CEE Countries</em></p>
-            <ul>
-              <li>• <strong>Küsimus:</strong> Kas <strong>CIP</strong> kehtib Tšehhis, Ungaris, Poolas ja Rumeenias enne ja pärast globaalset finantskriisi?</li>
-              <li>• <strong>Meetod:</strong> Kuuandmed 2004–2011; <code>DEV = forvardpreemia − intressivahe</code>; OLS: <code>DEV</code> ~ globaalne risk (<code>VIX</code>) + kohalik risk (<code>CDS</code>).</li>
-              <li>• <strong>Tulemus 1:</strong> Enne kriisi kehtis CIP CZ, HU, PL-is; <strong>Rumeenias mitte kunagi</strong>. Kriisis ja pärast suured hälbed.</li>
-              <li>• <strong>Tulemus 2:</strong> HU & PL: globaalne risk ↑ → kodumaine riskipreemia ↑ (<em>flight to quality</em>). CZ: preemia ↓ → <strong>"turvasadam"</strong>.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>7. Meese & Rogoff (1983)</h3>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;"><em>Empirical Exchange Rate Models of the Seventies</em></p>
-            <ul>
-              <li>• <strong>Küsimus:</strong> Kas vahetuskursimudelid prognoosivad <strong>valimiväliselt (out-of-sample)</strong> paremini kui juhuslik ekslemine?</li>
-              <li>• <strong>Meetod:</strong> 1973–1981 kuuandmed; Frenkel-Bilson, Dornbusch-Frankel, Hooper-Morton, AR, VAR, forvardkurss vs <strong>random walk</strong>; libisev hindamine, 1–12 kuu prognoosid, <code>ME</code>/<code>MAE</code>/<code>RMSE</code>.</li>
-              <li>• <strong>PÕHILEID:</strong> <strong>Parim prognoos on random walk</strong> (homne kurss = tänane), isegi kui mudelitele antakse tegelikud tuleviku andmed!</li>
-              <li>• <strong>Loogika:</strong> kui kurssi saaks ennustada, kaubeldaks sellega kohe ja kurss muutuks juba täna.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="box" style="margin-top:16px;">
-          <h3>📝 Iga töö kahe lausega (kiireks kordamiseks)</h3>
-          <ol style="padding-left:20px; display:flex; flex-direction:column; gap:8px;">
-            <li><strong>Gräbner et al. (2021):</strong> Majanduslikku avatust saab mõõta väga erinevalt (<em>de jure</em> vs <em>de facto</em>, kaubandus vs finants) ja need mõõdikud annavad riikide kohta sageli erineva pildi. Seetõttu sõltub järeldus „avatus kasvatab majandust“ suuresti valitud mõõdikust ja see seos on habras.</li>
-            <li><strong>Bussière et al. (2006):</strong> Dünaamilise paneeli (GMM) hinnangud 33 OECD ja uue EL-riigi kohta kinnitavad intertemporaalset lähenemist: ajutised tulumuutused kanduvad jooksevkontosse, sest inimesed siluvad tarbimist. Jooksevkonto on lisaks väga püsiv ja riigieelarve ülejääk parandab seda, seega Ricardo ekvivalentsus täielikult ei kehti.</li>
-            <li><strong>Demyanyk et al. (2008):</strong> Teooria järgi peaks finantsintegratsioon laskma riikidel riske jagada, nii et tarbimine ei sõltuks riigi enda SKP šokkidest. Andmed näitavad aga, et riskijagamine EL-is ja euroalal on piiratud ega kasvanud pärast euro tulekut.</li>
-            <li><strong>Begg (1998):</strong> Tšehhi kaitses fikseeritud kurssi 1997. aasta maini, kuigi palgad kasvasid kiiremini kui tootlikkus ja jooksevkonto puudujääk paisus umbes 8%-ni SKP-st. Kuna majandus taastus pärast kursi vabastamist kiiresti, peab Begg kriisi pigem isetäituvaks ja rõhutab, et fikseeritud kurss vajab väga tugevat eelarvepoliitikat.</li>
-            <li><strong>Degler &amp; Staehr (2021):</strong> Kesk- ja Ida-Euroopa riikides tõuseb hinnatase (võrreldes EL15-ga) koos sissetulekuga: 10% suurem suhteline sissetulek tähendab pikas plaanis umbes 5% kõrgemat hinnataset. Hinnad kohanduvad aga aeglaselt ja riigiti erinevalt, mistõttu kiire kasv võib tekitada raskusi euro kasutuselevõtu inflatsioonikriteeriumiga.</li>
-            <li><strong>Filipozzi &amp; Staehr (2013):</strong> Kaetud intressipariteet kehtis Tšehhis, Ungaris ja Poolas enne globaalset finantskriisi hästi, kuid kriisi ajal ja pärast tekkisid suured kõrvalekalded; Rumeenias ei kehtinud see kunagi. Kõrvalekaldeid seostati globaalse (<code>VIX</code>) ja kohaliku (<code>CDS</code>) riskiga: Ungaris ja Poolas tõstis globaalne risk riskipreemiat, Tšehhi aga toimis turvasadamana.</li>
-            <li><strong>Meese &amp; Rogoff (1983):</strong> Autorid võrdlesid 1970. aastate vahetuskursimudelite valimiväliseid prognoose 1–12 kuu peale lihtsa eeldusega, et kurss jääb samaks (random walk). Ükski mudel ei olnud täpsem kui random walk, isegi kui mudelitele anti seletavate muutujate tegelikud tulevikuväärtused.</li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- 8. EXERCISES -->
-      <div class="section-card topic-block" data-cat="ex">
-        <div class="section-header">
-          <div class="section-title">🧮 8. Harjutusülesannete lahenduskäigud (Exercise sets 1–6)</div>
-          <span class="badge">Praktika</span>
-        </div>
-        <div class="grid-3">
-          <div class="box">
-            <h3>Harjutused 1 & 2: MRT ja Suhteline eelis</h3>
-            <div class="formula-box">
-              MRT = |ΔGood 2 / ΔGood 1|
+          <div class="extra-card">
+            <h3>Kaubandusteooria põhitõed (Rivera-Batiz et al. 2020)</h3>
+            <div class="extra-grid">
+              <div class="extra-block">
+                <h4>Klassikaline teooria: Smith vs Ricardo</h4>
+                <ul>
+                  <li><strong>Merkantilism:</strong> Eksport on hea, import halb (eesmärk koguda kulda). Tänapäeva mõistes on see intertemporaalne kaubandus (CA ≠ 0).</li>
+                  <li><strong>Adam Smith (Absoluutne eelis):</strong> Kaubandus suurendab heaolu ka ühe perioodi sees (CA = 0).</li>
+                  <li><strong>David Ricardo (Suhteline eelis):</strong> Võit tekib seni, kuni <code>MRT_EN ≠ MRT_PT</code>. Riik ekspordib madalaima alternatiivkuluga kaupa.</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>Heckscher-Ohlin (4 teoreemi)</h4>
+                <ul>
+                  <li><strong>H-O teoreem:</strong> Riik ekspordib külluslikku tegurit intensiivselt kasutavat kaupa.</li>
+                  <li><strong>Stolper-Samuelson:</strong> Kauba suhtelise hinna tõus tõstab selle intensiivse teguri reaalset tasu.</li>
+                  <li><strong>FPE:</strong> Vabakaubandus ühtlustab tegurihinnad riikide vahel.</li>
+                  <li><strong>Rybczynski:</strong> Teguri varu kasv suurendab seda kasutava kauba toodangut.</li>
+                  <li><strong>Leontieffi paradoks:</strong> Kapitalirikas USA eksportis töömahukaid kaupu (lahendus: inimkapital).</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>Uus (Krugman) ja "Uus uus" (Melitz) teooria</h4>
+                <ul>
+                  <li><strong>Krugman:</strong> Mitmekesisuse armastus + kasvav mastaabisääst (FC) → monopolistlik konkurents ja sisesharuline kaubandus.</li>
+                  <li><strong>Melitz:</strong> Firmade heterogeensus — kaubanduse avanemisel lahkuvad nõrgemad firmad ja ekspordivad tootlikumad → keskmine tootlikkus tõuseb.</li>
+                  <li><strong>GVC &amp; Stiglitz:</strong> ~70% kaubandusest on vahesisendid/teenused; dünaamilist suhtelist eelist saab kujundada tööstuspoliitikaga.</li>
+                </ul>
+              </div>
             </div>
-            <ul>
-              <li>• Kui Inglismaa loobub 1 riide jaoks 0.5 veinist (<code>MRT_EN = 0.5</code>) ja Portugal 2 veinist (<code>MRT_PT = 2</code>):</li>
-              <li>• Inglismaa ekspordib riiet (madalam alternatiivkulu 0.5 &lt; 2), Portugal ekspordib veini.</li>
-              <li>• Vabakaubanduse tasakaaluhind jääb vahemikku <code>0.5 ≤ P_riie/P_vein ≤ 2</code>.</li>
-            </ul>
           </div>
-          <div class="box">
-            <h3>Harjutused 3 & 4: O&R Euleri võrrand ja CA₁</h3>
-            <div class="formula-box">
-              U = ln(C₁) + β·ln(C₂)<br>
-              ⇒ C₂ = β(1+r)C₁<br>
-              ⇒ C₁ = [1/(1+β)] · [Y₁ + Y₂/(1+r)]<br>
-              ⇒ CA₁ = Y₁ - C₁
-            </div>
-            <ul>
-              <li>• Autarkia intressimäär leitakse pannes C₁=Y₁ ja C₂=Y₂: <code>1 + rᴬ = Y₂ / (β·Y₁)</code>.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Harjutused 5 & 6: Levi CIP ja Arbitraaž</h3>
-            <div class="formula-box">
-              3-kuu CIP: r_$/4 ≈ r_£/4 + (F - S)/S
-            </div>
-            <ul>
-              <li>• Näide: <code>r_$ = 5%</code> (1.25% 3 kuuga), <code>r_£ = 7%</code> (1.75% 3 kuuga).</li>
-              <li>• Kui 3-kuu forvard-soodustus naelale on <code>-0.7%</code>, siis kaetud tootlus naelas on <code>1.75% - 0.7% = 1.05% &lt; 1.25%</code> → kasulikum on investeerida dollarisse!</li>
-              <li>• Pariteet kehtib, kui forvard-soodustus on <code>-0.5%</code>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- FLASHCARDS VIEW -->
-    <div id="view-fc" class="hidden">
-      <div class="section-card">
-        <div class="section-header">
-          <div class="section-title" id="fc-progress">Kaart 1 / 21</div>
-          <span class="badge" id="fc-cat">Teooria</span>
-        </div>
-        <div class="flashcard" onclick="flipFC()">
-          <div class="fc-label" id="fc-side">KÜSIMUS (Klõpsa kaardil vastuse vaatamiseks)</div>
-          <div class="fc-content" id="fc-body"></div>
-        </div>
-        <div class="btn-group" style="justify-content:center;">
-          <button onclick="prevFC()">← Eelmine</button>
-          <button class="active" onclick="flipFC()">🔄 Pööra kaarti</button>
-          <button onclick="nextFC()">Järgmine →</button>
-        </div>
-      </div>
-    </div>
+          <div class="extra-card">
+            <h3>Intertemporaalne kaubandus ja jooksevkonto (O&amp;R 1. ptk)</h3>
+            <div class="extra-grid">
+              <div class="extra-block">
+                <h4>CA, Euleri võrrand ja eraldumine</h4>
+                <div class="formula">CAₜ = Bₜ₊₁ - Bₜ = Sₜ - Iₜ<br>u'(C₁) = β(1+r)u'(C₂) | F'(K₂) = r</div>
+                <ul>
+                  <li>Kui <code>β(1+r) = 1</code>, siis <code>C₁ = C₂</code> (täielik tarbimise silumine).</li>
+                  <li>Kui <code>r &lt; rᴬ</code>, laenab riik sisse ja tarbib täna rohkem (<code>CA₁ &lt; 0</code>).</li>
+                  <li><strong>Eraldumise printsiip:</strong> Väikeses avatud majanduses määrab investeeringud ainult <code>F'(K₂) = r</code>.</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>Intressi tõus (r ↑) ja Metzleri diagramm</h4>
+                <ul>
+                  <li><strong>r ↑ mõjud S₁-le:</strong> Asendusefekt (+), sissetulekuefekt (- netolaenuandjale), rikkusefekt (+). Kui <code>σ &gt; 1</code>, domineerib asendusefekt.</li>
+                  <li><strong>Ajutine šokk (A₁ ↑):</strong> Lisatulust säästetakse → <code>CA₁ ↑</code>, maailma intress <code>r ↓</code>.</li>
+                  <li><strong>Oodatav buum (A₂ ↑):</strong> Täna investeeritakse rohkem ja säästetakse vähem → <code>CA₁ ↓</code>, <code>r ↑</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
 
-    <!-- QUIZ VIEW -->
-    <div id="view-quiz" class="hidden">
-      <div class="section-card">
-        <div class="section-header">
-          <div class="section-title">✅ Enesekontrolli kiirtest</div>
-          <button onclick="initQuiz()">🔄 Lähtesta test</button>
+          <div class="extra-card">
+            <h3>Balassa-Samuelson (O&amp;R 4. ptk), Riskijagamine (O&amp;R 5. ptk) ja Levi (7. &amp; 8. ptk)</h3>
+            <div class="extra-grid">
+              <div class="extra-block">
+                <h4>Balassa-Samuelson (O&amp;R 4.1–4.2.3)</h4>
+                <div class="formula">A_T ↑ ⇒ W ↑ ⇒ P_N ↑ ⇒ P ↑</div>
+                <ul>
+                  <li>Kaubeldava sektori (T) tootlikkuse kasv tõstab palku kogu majanduses; teenustes (N) tootlikkus ei kasva, mistõttu tõusevad teenuste hinnad ja üldine hinnatase.</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>Riskijagamine (O&amp;R 5. ptk)</h4>
+                <div class="formula">p(1)/p(2) = π(1)/π(2) ⇒ C₂(1) = C₂(2)<br>C(s) = μ · Yʷ(s)</div>
+                <ul>
+                  <li>Aktuaarselt õiglaste Arrow-Debreu hindadega valitakse täielik kindlustus; riigispetsiifilised riskid kaubeldakse minema.</li>
+                  <li><strong>Home Bias Puzzle:</strong> Praktikas hoitakse liiga palju kodumaiseid varasid (tehingukulud, infoprobleemid, barjäärid).</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>PPP, CIP ja UIP (Levi 7. &amp; 8. ptk)</h4>
+                <div class="formula">Suhteline PPP: ΔS/S ≈ π - π*<br>CIP: r - r* ≈ (F - S)/S | UIP: r - r* ≈ (Sᵉ - S)/S</div>
+                <ul>
+                  <li><strong>CIP kõrvalekalded:</strong> Tehingukulud, poliitiline risk, maksude erinevus, likviidsusrisk.</li>
+                  <li><strong>UIP</strong> eeldab riskineutraalsust; <strong>Fisher-Open:</strong> <code>r - πᵉ ≈ r* - π*ᵉ</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="extra-card">
+            <h3>Harjutusülesannete lahenduskäigud (Exercise sets 1–6)</h3>
+            <div class="extra-grid">
+              <div class="extra-block">
+                <h4>Harjutused 1 &amp; 2: MRT</h4>
+                <div class="formula">MRT = |ΔGood 2 / ΔGood 1|</div>
+                <ul>
+                  <li>Madalama MRT-ga riik ekspordib vastavat kaupa; tasakaaluhind jääb kahe riigi MRT vahele.</li>
+                </ul>
+              </div>
+              <div class="extra-block">
+                <h4>Harjutused 3 &amp; 4: O&amp;R log-kasulikkus</h4>
+                <div class="formula">C₁ = [1/(1+β)] · [Y₁ + Y₂/(1+r)]<br>CA₁ = Y₁ - C₁ | 1 + rᴬ = Y₂/(β·Y₁)</div>
+              </div>
+              <div class="extra-block">
+                <h4>Harjutused 5 &amp; 6: Levi 3-kuu CIP</h4>
+                <div class="formula">r_$/4 ≈ r_£/4 + (F - S)/S</div>
+                <ul>
+                  <li>Võrdle kodumaist 3-kuu tootlust välismaise kaetud tootlusega (3-kuu intress + forvardpreemia/-soodustus).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div id="quiz-list" style="display:flex; flex-direction:column; gap:16px;"></div>
-      </div>
-    </div>
+
+        <!-- EXTRA: FLASHCARDS -->
+        <div id="extra-fc" class="hidden">
+          <div class="extra-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <h3 id="fc-progress" style="border:none; margin:0; padding:0;">Kaart 1 / 21</h3>
+              <span class="topic-tag" id="fc-cat">Teooria</span>
+            </div>
+            <div class="flashcard" onclick="flipFC()" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFC();}">
+              <div class="fc-meta" id="fc-side">Küsimus (klõpsa vastuse vaatamiseks)</div>
+              <div class="fc-body" id="fc-body"></div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="prevFC()">Eelmine</button>
+              <button type="button" class="active" onclick="flipFC()">Pööra kaarti</button>
+              <button type="button" onclick="nextFC()">Järgmine</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXTRA: QUIZ -->
+        <div id="extra-quiz" class="hidden">
+          <div class="extra-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+              <h3 style="border:none; margin:0; padding:0;">Enesekontrolli kiirtest</h3>
+              <button type="button" onclick="initQuiz()">Lähtesta test</button>
+            </div>
+            <div id="quiz-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Koostatud slaidide ja originaalartiklite põhjal (MEC5040).</span>
+      <span>Vaikimisi kuvatakse ainult 7 empiirilist artiklit; ülejäänud materjal on peidetud nupu „Näita muud materjali” alla.</span>
+    </footer>
   </div>
 
   <script>
@@ -688,7 +1336,7 @@
       { c: "Levi Ptk 8", q: "Nimeta 4 põhjust, miks CIP-st võivad tekkida kõrvalekalded.", a: "1) Tehingukulud (neutral band), 2) Poliitiline risk, 3) Erinevad maksumäärad intressitulule ja kapitalikasumile, 4) Likviidsuserinevused." },
       { c: "Gräbner (2021)", q: "Mis on Gräbner et al. (2021) põhijäreldused avatuse mõõdikute kohta?", a: "1) Erinevad avatuse mõõdikud korreleeruvad omavahel nõrgalt (eriti muutustes Δ). 2) Seos majanduskasvuga on äärmiselt tundlik ja ebastabiilne." },
       { c: "Bussière (2006)", q: "Mida uurisid Bussière et al. (2006), mis meetodit kasutasid ja mida leidsid?", a: "Uurisid 33 riigi jooksevkontot dünaamilise paneeliga (Arellano-Bond GMM ja Anderson-Hsiao IV Nickelli nihke vastu). Leidsid: CA-l on tugev püsivus, eelarve ülejääk ja ajutine netotulu kasv (Δnet_surplus) parandavad CA-d." },
-      { c: "Demyanyk (2008)", q: "Mida leidsid Demyanyk et al. (2008) euroala riskijagamise kohta?", a: "Riskijagamine EL-is ja euroalal on piiratud ning euro kasutuselevõtt EI suurendanud sissetuleku ega tarbimise riskijagamist!" },
+      { c: "Demyanyk (2008)", q: "Mida leidsid Demyanyk et al. (2008) euroala riskijagamise kohta?", a: "Riskijagamine EL-is ja euroalal on piiratud ning euro kasutuselevõtt EI suurendanud sissetuleku ega tarbimise riskijagamist." },
       { c: "Begg (1998)", q: "Mis põhjustas Begg (1998) järgi Tšehhi valuutakriisi mais 1997?", a: "Fundamentaalides olid nõrkused (palgad > tootlikkus → REER ↑, CA ≈ −8% SKP-st, reservid kahanesid, eelarvet ei karmistatud), kuid kuna kõik taastus kiiresti, kaldub Begg isetäituva (2. põlvkonna) kriisi poole. Õppetund: fikseeritud kurss võib nõuda eelarve ülejääki." },
       { c: "Valuutakriisid", q: "Mis vahe on 1. ja 2. põlvkonna valuutakriisil?", a: "1. põlvkond (Krugman 1979): jätkusuutmatu poliitika → reservid sulavad → rünnak vältimatu. 2. põlvkond (Obstfeld): mitu tasakaalu — kriis tekib, kui turg usub, et kurssi ei kaitsta (isetäituvad ootused)." },
       { c: "Degler & Staehr (2021)", q: "Mis on dünaamiline Penni efekt ja mida leidsid Degler & Staehr (2021)?", a: "Sissetulek ja hinnatase (samas valuutas) kasvavad ajas koos → reaalne kallinemine. 11 KIE riigis 1995–2018 (PMG paneel): efekt on olemas, pikaajaline elastsus ≈ 0,5, kohanemine aeglane (~30% aastas) ja riigiti erinev." },
@@ -759,55 +1407,106 @@
       }
     ];
 
-    let idx = 0, flipped = false;
+    let activePaper = 'all';
+    let extrasOpen = false;
+    let fcIdx = 0;
+    let fcFlipped = false;
 
-    function setMode(m) {
-      document.getElementById('view-read').classList.toggle('hidden', m !== 'read');
-      document.getElementById('view-fc').classList.toggle('hidden', m !== 'fc');
-      document.getElementById('view-quiz').classList.toggle('hidden', m !== 'quiz');
-      ['read', 'fc', 'quiz'].forEach(k => document.getElementById('mode-' + k).classList.toggle('active', k === m));
-      if (m === 'fc') showFC();
-      if (m === 'quiz') initQuiz();
+    function selectPaper(paperId) {
+      activePaper = paperId;
+      document.querySelectorAll('.pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.paper === paperId);
+      });
+      applyArticleFilters();
     }
 
-    function filterCat(c) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
-      document.querySelectorAll('.topic-block').forEach(s => {
-        s.classList.toggle('hidden', c !== 'all' && s.dataset.cat !== c);
+    function applyArticleFilters() {
+      const input = document.getElementById('article-search');
+      const query = input.value.toLowerCase().trim();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !query);
+
+      const overview = document.getElementById('overview-section');
+      overview.classList.toggle('hidden', activePaper !== 'all' || Boolean(query));
+
+      let visibleCount = 0;
+      document.querySelectorAll('.paper').forEach(el => {
+        const matchesPaper = activePaper === 'all' || el.dataset.paper === activePaper;
+        const matchesQuery = !query || el.innerText.toLowerCase().includes(query);
+        const show = matchesPaper && matchesQuery;
+        el.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
       });
+
+      document.getElementById('empty-state').classList.toggle('hidden', visibleCount > 0);
     }
 
-    function doSearch() {
-      const q = document.getElementById('search').value.toLowerCase().trim();
-      document.querySelectorAll('.topic-block').forEach(s => {
-        s.classList.toggle('hidden', q && !s.innerText.toLowerCase().includes(q));
+    function clearSearch() {
+      const input = document.getElementById('article-search');
+      input.value = '';
+      applyArticleFilters();
+      input.focus();
+    }
+
+    function resetArticleView() {
+      document.getElementById('article-search').value = '';
+      selectPaper('all');
+    }
+
+    function jumpToPaper(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleExtras() {
+      extrasOpen = !extrasOpen;
+      const panel = document.getElementById('extra-materials');
+      const btn = document.getElementById('toggle-extra-btn');
+      const label = document.getElementById('toggle-extra-label');
+      panel.classList.toggle('hidden', !extrasOpen);
+      btn.setAttribute('aria-expanded', String(extrasOpen));
+      label.textContent = extrasOpen ? 'Peida muu materjal' : 'Näita muud materjali';
+      if (extrasOpen) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function setExtraMode(mode) {
+      ['theory', 'fc', 'quiz'].forEach(m => {
+        document.getElementById('extra-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('exmode-' + m).classList.toggle('active', m === mode);
       });
+      if (mode === 'fc') showFC();
+      if (mode === 'quiz') initQuiz();
     }
 
     function showFC() {
-      const item = cards[idx];
-      document.getElementById('fc-progress').innerText = `Kaart ${idx + 1} / ${cards.length}`;
-      document.getElementById('fc-cat').innerText = item.c;
-      document.getElementById('fc-side').innerText = flipped ? "VASTUS (Klõpsa küsimuse vaatamiseks)" : "KÜSIMUS (Klõpsa vastuse vaatamiseks)";
-      document.getElementById('fc-body').innerText = flipped ? item.a : item.q;
+      const item = cards[fcIdx];
+      document.getElementById('fc-progress').textContent = `Kaart ${fcIdx + 1} / ${cards.length}`;
+      document.getElementById('fc-cat').textContent = item.c;
+      document.getElementById('fc-side').textContent = fcFlipped
+        ? 'Vastus (klõpsa küsimuse vaatamiseks)'
+        : 'Küsimus (klõpsa vastuse vaatamiseks)';
+      document.getElementById('fc-body').textContent = fcFlipped ? item.a : item.q;
     }
 
-    function flipFC() { flipped = !flipped; showFC(); }
-    function nextFC() { idx = (idx + 1) % cards.length; flipped = false; showFC(); }
-    function prevFC() { idx = (idx - 1 + cards.length) % cards.length; flipped = false; showFC(); }
+    function flipFC() { fcFlipped = !fcFlipped; showFC(); }
+    function nextFC() { fcIdx = (fcIdx + 1) % cards.length; fcFlipped = false; showFC(); }
+    function prevFC() { fcIdx = (fcIdx - 1 + cards.length) % cards.length; fcFlipped = false; showFC(); }
 
     function initQuiz() {
       const list = document.getElementById('quiz-list');
       list.innerHTML = '';
       quiz.forEach((q, qi) => {
-        const box = document.createElement('div');
-        box.className = 'box';
-        box.innerHTML = `
-          <div style="font-weight:700; margin-bottom:8px;">${q.q}</div>
-          ${q.o.map((opt, oi) => `<button class="quiz-opt" onclick="checkAns(${qi}, ${oi})">${opt}</button>`).join('')}
+        const item = document.createElement('div');
+        item.className = 'quiz-item';
+        item.innerHTML = `
+          <div class="quiz-q">${q.q}</div>
+          ${q.o.map((opt, oi) => `<button type="button" class="quiz-opt" onclick="checkAns(${qi}, ${oi})">${opt}</button>`).join('')}
           <div id="qf-${qi}" class="quiz-feedback hidden"></div>
         `;
-        list.appendChild(box);
+        list.appendChild(item);
       });
     }
 
@@ -816,15 +1515,32 @@
       const fb = document.getElementById('qf-' + qi);
       fb.classList.remove('hidden');
       fb.innerHTML = (oi === q.a)
-        ? `✅ <strong>Õige!</strong> ${q.e}`
-        : `❌ <strong>Vale.</strong> Õige vastus: <em>${q.o[q.a]}</em>.<br>${q.e}`;
+        ? `<strong>Õige.</strong> ${q.e}`
+        : `<strong>Vale.</strong> Õige vastus: <em>${q.o[q.a]}</em>.<br>${q.e}`;
+    }
+
+    function updateThemeUI(isLight) {
+      document.getElementById('theme-label').textContent = isLight ? 'Tume vaade' : 'Hele vaade';
+      document.getElementById('theme-icon').innerHTML = isLight
+        ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
     }
 
     function toggleTheme() {
       document.body.classList.toggle('light');
       const isLight = document.body.classList.contains('light');
-      document.getElementById('theme-btn').innerText = isLight ? '🌙 Tume vaade' : '☀️ Hele vaade';
+      updateThemeUI(isLight);
+      try { localStorage.setItem('ie-theme', isLight ? 'light' : 'dark'); } catch (e) {}
     }
+
+    (function restoreTheme() {
+      try {
+        if (localStorage.getItem('ie-theme') === 'light') {
+          document.body.classList.add('light');
+          updateThemeUI(true);
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
